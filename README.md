@@ -25,7 +25,7 @@ Windows installers are on the **[Releases page](https://github.com/Rahil-Mokashi
 | `PetrolPumpERP-Setup-<version>.exe` | The original Qt app, installer |
 | `PetrolPumpERP.exe` | The original Qt app, single portable file |
 
-Sign in with `admin` / `Admin@123` and choose a new password when asked. Your data lives in `%LOCALAPPDATA%\PetrolPumpERP\` and uninstalling never deletes it.
+Sign in with the default `admin` account (its first-run password is in the [administrator guide](docs/administrator-guide.md)) and choose a new password when asked. Your data lives in `%LOCALAPPDATA%\PetrolPumpERP\` and uninstalling never deletes it.
 
 ---
 
@@ -191,7 +191,7 @@ python -m app.main
 
 ### First sign-in and data
 
-Both apps create the database on first launch, apply every migration and seed roles and permissions. Sign in with `admin` / `Admin@123`; you are forced to choose a new password straight away. That default is a published development credential, so never leave it in place on a real pump.
+Both apps create the database on first launch, apply every migration and seed roles and permissions. Sign in with the default `admin` account (first-run password in the [administrator guide](docs/administrator-guide.md)); you are forced to choose a new password straight away. Never leave the default in place on a real pump.
 
 | How you run it | Database |
 |---|---|
