@@ -311,4 +311,4 @@ Open questions for the owners are listed in [docs/history/WALKTHROUGH_2026-10-17
 
 ## License
 
-Proprietary. All rights reserved.
+[MIT](LICENSE). Copyright (c) 2026 Rahil Mokashi.
