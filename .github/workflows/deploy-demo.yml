@@ -1,0 +1,60 @@
+name: Deploy demo (manual)
+
+# Manual only. Never runs on push or pull_request. Plan by default; apply only if you tick the box.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply the plan (creates/changes AWS resources). Leave unticked to only plan."
+        type: boolean
+        default: false
+      destroy:
+        description: "Tear everything down instead (needs the same state bucket). Ignored unless 'apply' is ticked."
+        type: boolean
+        default: false
+      budget_email:
+        description: "Email for the AWS Budget alarm"
+        type: string
+        required: true
+
+permissions:
+  id-token: write # GitHub OIDC -> AWS, no long-lived keys
+  contents: read
+
+concurrency: deploy-demo
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: deploy/terraform
+    env:
+      TF_VAR_budget_email: ${{ inputs.budget_email }}
+      TF_VAR_repo_ref: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEMO_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.10"
+
+      - run: terraform fmt -check
+      # State lives in a private S3 bucket you create once (deploy/README.md); never in git.
+      - run: >
+          terraform init -input=false
+          -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+          -backend-config="key=erp-demo/terraform.tfstate"
+          -backend-config="region=${{ vars.AWS_REGION || 'ap-south-1' }}"
+      - run: terraform validate
+      - run: terraform plan -input=false -out=tfplan ${{ inputs.destroy && '-destroy' || '' }}
+
+      - name: Apply
+        if: ${{ inputs.apply }}
+        run: terraform apply -input=false tfplan

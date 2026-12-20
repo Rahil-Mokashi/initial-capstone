@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euxo pipefail
+# 1 GB RAM is too little to build the web UI: add swap first.
+fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+dnf install -y docker git
+systemctl enable --now docker
+git clone --depth 1 --branch '${repo_ref}' '${repo_url}' /opt/erp
+cd /opt/erp
+docker build -f deploy/Dockerfile -t erp-demo .
+%{ if domain == "" ~}
+docker run -d --name erp-demo --restart always -p 80:8000 -e DEMO_RESET_HOURS=${reset_hours} erp-demo
+%{ else ~}
+docker network create erp
+docker run -d --name erp-demo --network erp --restart always -e DEMO_RESET_HOURS=${reset_hours} erp-demo
+docker run -d --name caddy --network erp --restart always -p 80:80 -p 443:443 caddy:2 caddy reverse-proxy --from '${domain}' --to erp-demo:8000
+%{ endif ~}
+# DEMO_PASSWORD is deliberately not set: a random password is generated and printed once in `docker logs erp-demo`.
