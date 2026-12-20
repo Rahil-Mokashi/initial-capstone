@@ -1,0 +1,17 @@
+.git
+**/node_modules
+**/__pycache__
+*.db
+*.db-*
+*.sqlite*
+.env
+.env.*
+desktop
+installer
+docs
+tests
+web/dist
+deploy/terraform
+*.tfstate*
+*.tfvars
+*.spec

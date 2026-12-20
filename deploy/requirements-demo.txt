@@ -1,0 +1,11 @@
+# Runtime-only pins for the demo container (no PySide6/pytest/Qt). Versions copied from requirements.lock.
+SQLAlchemy==2.0.52
+alembic==1.19.1
+pydantic-settings==2.15.0
+pydantic==2.12.5
+reportlab==5.0.0
+openpyxl==3.1.5
+pillow==11.3.0
+fastapi==0.143.0
+uvicorn==0.54.0
+cryptography==50.0.2
