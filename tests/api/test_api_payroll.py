@@ -130,12 +130,12 @@ def test_paying_in_cash_or_from_the_bank_and_the_month_closes_when_everyone_is_p
     client.post(f"/api/payroll/runs/{reg['run_id']}/approve", headers=owner)
     asha, ravi = _lines(reg)["Asha Patil"], _lines(reg)["Ravi Kumar"]
     bank = client.post("/api/bank/accounts", headers=accountant, json={"name": "Salary Bank", "modes": ["payroll"]}).json()
-    assert client.post(f"/api/payroll/lines/{ravi['id']}/pay", headers=accountant, json={"method": "bank", "paid_on": "2026-10-01"}).status_code == 422  # which account?
-    p1 = client.post(f"/api/payroll/lines/{asha['id']}/pay", headers=accountant, json={"method": "cash", "paid_on": "2026-10-01"})
+    assert client.post(f"/api/payroll/lines/{ravi['id']}/pay", headers=accountant, json={"method": "bank", "paid_on": date.today().isoformat()}).status_code == 422  # which account?
+    p1 = client.post(f"/api/payroll/lines/{asha['id']}/pay", headers=accountant, json={"method": "cash", "paid_on": date.today().isoformat()})
     assert p1.status_code == 201 and p1.json()["amount"] == str(GROSS1)
-    assert client.post(f"/api/payroll/lines/{asha['id']}/pay", headers=accountant, json={"method": "cash", "paid_on": "2026-10-01"}).status_code == 409  # once
+    assert client.post(f"/api/payroll/lines/{asha['id']}/pay", headers=accountant, json={"method": "cash", "paid_on": date.today().isoformat()}).status_code == 409  # once
     assert client.get(f"/api/payroll/register/{MONTH}", headers=accountant).json()["status"] == "approved"  # one still to pay
-    p2 = client.post(f"/api/payroll/lines/{ravi['id']}/pay", headers=accountant, json={"method": "bank", "paid_on": "2026-10-01", "bank_account_id": bank["id"], "reference": "NEFT-1"})
+    p2 = client.post(f"/api/payroll/lines/{ravi['id']}/pay", headers=accountant, json={"method": "bank", "paid_on": date.today().isoformat(), "bank_account_id": bank["id"], "reference": "NEFT-1"})
     assert p2.status_code == 201
     # a salary paid from the bank shows up among the bank's expected payments, so the owner can match it to the statement
     exp = client.get("/api/bank/expected?date_from=2020-01-01&date_to=2099-01-01", headers=accountant).json()
