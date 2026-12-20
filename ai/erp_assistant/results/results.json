@@ -1,0 +1,2536 @@
+{
+ "answerer": "extractive",
+ "n_docs": 94,
+ "results": [
+  {
+   "by_category": {
+    "credit": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 0.625,
+     "n": 4,
+     "recall@1": 0.25,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "credit_entity": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "payroll_entity": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 2,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "payroll_line": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 5,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "payroll_total": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 2,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_fuel_amount": {
+     "exact": 0.25,
+     "faithfulness": 1.0,
+     "mrr": 0.5417,
+     "n": 4,
+     "recall@1": 0.25,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_fuel_litres": {
+     "exact": 0.75,
+     "faithfulness": 1.0,
+     "mrr": 0.875,
+     "n": 4,
+     "recall@1": 0.75,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_recon": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 4,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_tender": {
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "mrr": 0.7083,
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_top_fuel": {
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "mrr": 0.4,
+     "n": 3,
+     "recall@1": 0.0,
+     "recall@3": 0.6667,
+     "recall@5": 1.0
+    },
+    "shift_total_amount": {
+     "exact": 0.5,
+     "faithfulness": 1.0,
+     "mrr": 0.6375,
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@3": 0.75,
+     "recall@5": 0.75
+    },
+    "shift_total_litres": {
+     "exact": 0.4286,
+     "faithfulness": 1.0,
+     "mrr": 0.6173,
+     "n": 7,
+     "recall@1": 0.4286,
+     "recall@3": 0.7143,
+     "recall@5": 0.8571
+    },
+    "shift_txns": {
+     "exact": 0.5,
+     "faithfulness": 1.0,
+     "mrr": 0.6667,
+     "n": 2,
+     "recall@1": 0.5,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "tank": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 6,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "tank_entity": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    }
+   },
+   "k": 3,
+   "n": 53,
+   "overall": {
+    "exact": 0.6604,
+    "faithfulness": 1.0,
+    "mrr": 0.7812,
+    "recall@1": 0.6415,
+    "recall@3": 0.9245,
+    "recall@5": 0.9623
+   },
+   "per_question": [
+    {
+     "answer": "138.41",
+     "category": "shift_total_litres",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-02"
+     ],
+     "id": "q001",
+     "mrr": 0.5,
+     "question": "How many litres of fuel were sold on 2026-11-02?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-19",
+      "shift:2026-11-02",
+      "shift:2026-09-28"
+     ],
+     "truth": "209.33"
+    },
+    {
+     "answer": "113.79",
+     "category": "shift_total_litres",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-11"
+     ],
+     "id": "q002",
+     "mrr": 0.5,
+     "question": "How many litres of fuel were sold on 11 October 2026?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-13",
+      "shift:2026-10-11",
+      "shift:2026-10-28"
+     ],
+     "truth": "185.08"
+    },
+    {
+     "answer": "148.62",
+     "category": "shift_total_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-11"
+     ],
+     "id": "q003",
+     "mrr": 1.0,
+     "question": "How many litres of fuel were sold on 11 Nov 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-11",
+      "shift:2026-10-13",
+      "shift:2026-11-18"
+     ],
+     "truth": "148.62"
+    },
+    {
+     "answer": "179.42",
+     "category": "shift_total_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-28"
+     ],
+     "id": "q004",
+     "mrr": 1.0,
+     "question": "How many litres of fuel were sold on September 28, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-28",
+      "shift:2026-09-25",
+      "shift:2026-10-28"
+     ],
+     "truth": "179.42"
+    },
+    {
+     "answer": "188.76",
+     "category": "shift_total_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-01"
+     ],
+     "id": "q005",
+     "mrr": 1.0,
+     "question": "How many litres of fuel were sold on 2026-10-01?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-01",
+      "shift:2026-11-03",
+      "shift:2026-12-01"
+     ],
+     "truth": "188.76"
+    },
+    {
+     "answer": "89.64",
+     "category": "shift_total_litres",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-04"
+     ],
+     "id": "q006",
+     "mrr": 0.07142857142857142,
+     "question": "How many litres of fuel were sold on 4 October 2026?",
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "retrieved": [
+      "shift:2026-10-18",
+      "shift:2026-10-03",
+      "shift:2026-10-17"
+     ],
+     "truth": "152.61"
+    },
+    {
+     "answer": "72.40",
+     "category": "shift_total_litres",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-07"
+     ],
+     "id": "q007",
+     "mrr": 0.25,
+     "question": "How many litres of fuel were sold on 7 Nov 2026?",
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-22",
+      "shift:2026-11-06",
+      "shift:2026-09-24"
+     ],
+     "truth": "154.88"
+    },
+    {
+     "answer": "16,320.77",
+     "category": "shift_total_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-29"
+     ],
+     "id": "q008",
+     "mrr": 1.0,
+     "question": "What was the total sales amount on September 29, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-29",
+      "shift:2026-11-29",
+      "shift:2026-10-29"
+     ],
+     "truth": "16320.77"
+    },
+    {
+     "answer": "19,401.67",
+     "category": "shift_total_amount",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-19"
+     ],
+     "id": "q009",
+     "mrr": 0.5,
+     "question": "What was the total sales amount on 2026-11-19?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-26",
+      "shift:2026-11-19",
+      "shift:2026-11-03"
+     ],
+     "truth": "14001.02"
+    },
+    {
+     "answer": "21,256.85",
+     "category": "shift_total_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-24"
+     ],
+     "id": "q010",
+     "mrr": 1.0,
+     "question": "What was the total sales amount on 24 October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-24",
+      "shift:2026-09-24",
+      "shift:2026-10-19"
+     ],
+     "truth": "21256.85"
+    },
+    {
+     "answer": "12,132.87",
+     "category": "shift_total_amount",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-05"
+     ],
+     "id": "q011",
+     "mrr": 0.05,
+     "question": "What was the total sales amount on 5 Oct 2026?",
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "retrieved": [
+      "shift:2026-11-30",
+      "shift:2026-09-28",
+      "shift:2026-11-01"
+     ],
+     "truth": "16347.40"
+    },
+    {
+     "answer": "74.22",
+     "category": "shift_fuel_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-24"
+     ],
+     "id": "q012",
+     "mrr": 1.0,
+     "question": "How many litres of Petrol were sold on September 24, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-24",
+      "shift:2026-10-24",
+      "shift:2026-11-24"
+     ],
+     "truth": "74.22"
+    },
+    {
+     "answer": "8,172.79",
+     "category": "shift_fuel_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-27"
+     ],
+     "id": "q013",
+     "mrr": 1.0,
+     "question": "What was the Diesel sales revenue on 2026-09-27?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-27",
+      "shift:2026-09-22",
+      "shift:2026-10-08"
+     ],
+     "truth": "8172.79"
+    },
+    {
+     "answer": "130.19",
+     "category": "shift_fuel_litres",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-19"
+     ],
+     "id": "q014",
+     "mrr": 0.5,
+     "question": "How many litres of Petrol were sold on 19 October 2026?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-14",
+      "shift:2026-10-19",
+      "shift:2026-11-26"
+     ],
+     "truth": "75.47"
+    },
+    {
+     "answer": "2,058.27",
+     "category": "shift_fuel_amount",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-18"
+     ],
+     "id": "q015",
+     "mrr": 0.5,
+     "question": "What was the Diesel sales revenue on 18 Oct 2026?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-18",
+      "shift:2026-10-18",
+      "shift:2026-10-10"
+     ],
+     "truth": "3872.57"
+    },
+    {
+     "answer": "52.47",
+     "category": "shift_fuel_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-26"
+     ],
+     "id": "q016",
+     "mrr": 1.0,
+     "question": "How many litres of Petrol were sold on September 26, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-26",
+      "shift:2026-09-23",
+      "shift:2026-10-26"
+     ],
+     "truth": "52.47"
+    },
+    {
+     "answer": "9,467.11",
+     "category": "shift_fuel_amount",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-07"
+     ],
+     "id": "q017",
+     "mrr": 0.3333333333333333,
+     "question": "What was the Diesel sales revenue on 2026-10-07?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-07",
+      "shift:2026-11-11",
+      "shift:2026-10-07"
+     ],
+     "truth": "9529.27"
+    },
+    {
+     "answer": "89.00",
+     "category": "shift_fuel_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-23"
+     ],
+     "id": "q018",
+     "mrr": 1.0,
+     "question": "How many litres of Petrol were sold on 23 November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-23",
+      "shift:2026-11-21",
+      "shift:2026-10-23"
+     ],
+     "truth": "89.00"
+    },
+    {
+     "answer": "8,172.79",
+     "category": "shift_fuel_amount",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-27"
+     ],
+     "id": "q019",
+     "mrr": 0.3333333333333333,
+     "question": "What was the Diesel sales revenue on 27 Oct 2026?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-27",
+      "shift:2026-10-08",
+      "shift:2026-10-27"
+     ],
+     "truth": "3943.21"
+    },
+    {
+     "answer": "162.73",
+     "category": "shift_tender",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-18"
+     ],
+     "id": "q020",
+     "mrr": 1.0,
+     "question": "How much was sold by cash on November 18, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-18",
+      "shift:2026-11-14",
+      "shift:2026-11-15"
+     ],
+     "truth": "11470.77"
+    },
+    {
+     "answer": "113.92",
+     "category": "shift_tender",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-25"
+     ],
+     "id": "q021",
+     "mrr": 1.0,
+     "question": "How much was sold by card on 2026-09-25?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-25",
+      "shift:2026-09-28",
+      "shift:2026-10-25"
+     ],
+     "truth": "3685.28"
+    },
+    {
+     "answer": "175.32",
+     "category": "shift_tender",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-28"
+     ],
+     "id": "q022",
+     "mrr": 0.5,
+     "question": "How much was sold by UPI on 28 October 2026?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10:EMP-1003",
+      "shift:2026-10-28",
+      "shift:2026-09-28"
+     ],
+     "truth": "8177.26"
+    },
+    {
+     "answer": "144.13",
+     "category": "shift_tender",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-24"
+     ],
+     "id": "q023",
+     "mrr": 0.3333333333333333,
+     "question": "How much was sold by credit on 24 Nov 2026?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-24",
+      "shift:2026-10-24",
+      "shift:2026-11-24"
+     ],
+     "truth": "4706.87"
+    },
+    {
+     "answer": "Diesel",
+     "category": "shift_top_fuel",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-06"
+     ],
+     "id": "q024",
+     "mrr": 0.2,
+     "question": "Which fuel sold the most litres on October 6, 2026?",
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-10",
+      "shift:2026-10-14",
+      "payroll:2026-10"
+     ],
+     "truth": "Petrol"
+    },
+    {
+     "answer": "Petrol",
+     "category": "shift_top_fuel",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-01"
+     ],
+     "id": "q025",
+     "mrr": 0.5,
+     "question": "Which fuel sold the most litres on 2026-11-01?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-03",
+      "shift:2026-11-01",
+      "shift:2026-10-01"
+     ],
+     "truth": "Diesel"
+    },
+    {
+     "answer": "Petrol",
+     "category": "shift_top_fuel",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-25"
+     ],
+     "id": "q026",
+     "mrr": 0.5,
+     "question": "Which fuel sold the most litres on 25 November 2026?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-22",
+      "shift:2026-11-25",
+      "payroll:2026-11:EMP-1002"
+     ],
+     "truth": "Diesel"
+    },
+    {
+     "answer": "9",
+     "category": "shift_txns",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-29"
+     ],
+     "id": "q027",
+     "mrr": 0.3333333333333333,
+     "question": "How many transactions were there on 29 Oct 2026?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-29",
+      "shift:2026-09-29",
+      "shift:2026-10-29"
+     ],
+     "truth": "6"
+    },
+    {
+     "answer": "9",
+     "category": "shift_txns",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-29"
+     ],
+     "id": "q028",
+     "mrr": 1.0,
+     "question": "How many transactions were there on November 29, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-29",
+      "shift:2026-09-29",
+      "shift:2026-10-29"
+     ],
+     "truth": "9"
+    },
+    {
+     "answer": "231.17",
+     "category": "shift_recon",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-27"
+     ],
+     "id": "q029",
+     "mrr": 1.0,
+     "question": "What was the reconciliation total variance for the shift on 2026-11-27?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-27",
+      "shift:2026-11-25",
+      "tank:MS-22"
+     ],
+     "truth": "231.17"
+    },
+    {
+     "answer": "383.74",
+     "category": "shift_recon",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-21"
+     ],
+     "id": "q030",
+     "mrr": 1.0,
+     "question": "What was the reconciliation total variance for the shift on 21 November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-21",
+      "shift:2026-11-22",
+      "shift:2026-10-27"
+     ],
+     "truth": "383.74"
+    },
+    {
+     "answer": "11.82",
+     "category": "shift_recon",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-24"
+     ],
+     "id": "q031",
+     "mrr": 1.0,
+     "question": "What was the reconciliation total variance for the shift on 24 Nov 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-24",
+      "shift:2026-11-28",
+      "shift:2026-11-30"
+     ],
+     "truth": "11.82"
+    },
+    {
+     "answer": "15.26",
+     "category": "shift_recon",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-29"
+     ],
+     "id": "q032",
+     "mrr": 1.0,
+     "question": "What was the reconciliation total variance for the shift on November 29, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-29",
+      "shift:2026-09-29",
+      "shift:2026-10-29"
+     ],
+     "truth": "15.26"
+    },
+    {
+     "answer": "13,000.00",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:HSD-16"
+     ],
+     "id": "q033",
+     "mrr": 1.0,
+     "question": "What is the current recorded stock in tank HSD-16?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:HSD-16",
+      "summary:tanks",
+      "tank:HSD-22"
+     ],
+     "truth": "13000.00"
+    },
+    {
+     "answer": "9,279.53",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:HSD-22"
+     ],
+     "id": "q034",
+     "mrr": 1.0,
+     "question": "What is the current recorded stock in tank HSD-22?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:HSD-22",
+      "summary:tanks",
+      "tank:HSD-16"
+     ],
+     "truth": "9279.53"
+    },
+    {
+     "answer": "13,000.00",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:MS-16"
+     ],
+     "id": "q035",
+     "mrr": 1.0,
+     "question": "What is the current recorded stock in tank MS-16?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:MS-16",
+      "summary:tanks",
+      "tank:MS-22"
+     ],
+     "truth": "13000.00"
+    },
+    {
+     "answer": "5,540.45",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:MS-22"
+     ],
+     "id": "q036",
+     "mrr": 1.0,
+     "question": "What is the current recorded stock in tank MS-22?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:MS-22",
+      "summary:tanks",
+      "tank:MS-16"
+     ],
+     "truth": "5540.45"
+    },
+    {
+     "answer": "65.00",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:HSD-16"
+     ],
+     "id": "q037",
+     "mrr": 1.0,
+     "question": "What is the fill level percent of tank HSD-16?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:HSD-16",
+      "tank:HSD-22",
+      "tank:MS-16"
+     ],
+     "truth": "65.00"
+    },
+    {
+     "answer": "46.40",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:HSD-22"
+     ],
+     "id": "q038",
+     "mrr": 1.0,
+     "question": "What is the fill level percent of tank HSD-22?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:HSD-22",
+      "tank:HSD-16",
+      "tank:MS-22"
+     ],
+     "truth": "46.40"
+    },
+    {
+     "answer": "MS-22",
+     "category": "tank_entity",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "summary:tanks"
+     ],
+     "id": "q039",
+     "mrr": 1.0,
+     "question": "Which tank has the lowest stock?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "summary:tanks",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "MS-22"
+    },
+    {
+     "answer": "18,023.09",
+     "category": "credit",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "credit:metro-cabs-cooperative"
+     ],
+     "id": "q040",
+     "mrr": 0.5,
+     "question": "What is the outstanding balance of Metro Cabs Cooperative?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "summary:credit",
+      "credit:metro-cabs-cooperative",
+      "credit:ravi-transports"
+     ],
+     "truth": "18023.09"
+    },
+    {
+     "answer": "30,959.39",
+     "category": "credit",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "credit:ravi-transports"
+     ],
+     "id": "q041",
+     "mrr": 0.5,
+     "question": "What is the outstanding balance of Ravi Transports?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "summary:credit",
+      "credit:ravi-transports",
+      "credit:sunrise-logistics"
+     ],
+     "truth": "30959.39"
+    },
+    {
+     "answer": "14,906.34",
+     "category": "credit",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "credit:sunrise-logistics"
+     ],
+     "id": "q042",
+     "mrr": 0.5,
+     "question": "What is the outstanding balance of Sunrise Logistics?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "summary:credit",
+      "credit:sunrise-logistics",
+      "credit:ravi-transports"
+     ],
+     "truth": "14906.34"
+    },
+    {
+     "answer": "10,000.00",
+     "category": "credit",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "credit:metro-cabs-cooperative"
+     ],
+     "id": "q043",
+     "mrr": 1.0,
+     "question": "What is the credit limit of Metro Cabs Cooperative?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "credit:metro-cabs-cooperative",
+      "summary:credit",
+      "credit:ravi-transports"
+     ],
+     "truth": "10000.00"
+    },
+    {
+     "answer": "Ravi Transports",
+     "category": "credit_entity",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "summary:credit"
+     ],
+     "id": "q044",
+     "mrr": 1.0,
+     "question": "Which customer has the highest outstanding balance?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "summary:credit",
+      "credit:ravi-transports",
+      "credit:sunrise-logistics"
+     ],
+     "truth": "Ravi Transports"
+    },
+    {
+     "answer": "137,496.77",
+     "category": "payroll_total",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-10"
+     ],
+     "id": "q045",
+     "mrr": 1.0,
+     "question": "What was the total net pay for October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10",
+      "payroll:2026-11",
+      "payroll:2026-10:EMP-1001"
+     ],
+     "truth": "137496.77"
+    },
+    {
+     "answer": "Anita Sharma",
+     "category": "payroll_entity",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-10"
+     ],
+     "id": "q046",
+     "mrr": 1.0,
+     "question": "Who had the highest net pay in October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10",
+      "payroll:2026-11",
+      "payroll:2026-10:EMP-1001"
+     ],
+     "truth": "Anita Sharma"
+    },
+    {
+     "answer": "140,066.67",
+     "category": "payroll_total",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-11"
+     ],
+     "id": "q047",
+     "mrr": 1.0,
+     "question": "What was the total net pay for November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-11",
+      "payroll:2026-10",
+      "payroll:2026-11:EMP-1001"
+     ],
+     "truth": "140066.67"
+    },
+    {
+     "answer": "Anita Sharma",
+     "category": "payroll_entity",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-11"
+     ],
+     "id": "q048",
+     "mrr": 1.0,
+     "question": "Who had the highest net pay in November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-11",
+      "payroll:2026-10",
+      "payroll:2026-11:EMP-1001"
+     ],
+     "truth": "Anita Sharma"
+    },
+    {
+     "answer": "15,129.03",
+     "category": "payroll_line",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-10:EMP-1005"
+     ],
+     "id": "q049",
+     "mrr": 1.0,
+     "question": "What was the net pay of Deepak Singh in October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10:EMP-1005",
+      "payroll:2026-11:EMP-1005",
+      "payroll:2026-10:EMP-1001"
+     ],
+     "truth": "15129.03"
+    },
+    {
+     "answer": "31,016.67",
+     "category": "payroll_line",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-11:EMP-1002"
+     ],
+     "id": "q050",
+     "mrr": 1.0,
+     "question": "What was the net pay of Vikram Rao in November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-11:EMP-1002",
+      "payroll:2026-10:EMP-1002",
+      "payroll:2026-11:EMP-1001"
+     ],
+     "truth": "31016.67"
+    },
+    {
+     "answer": "25,441.94",
+     "category": "payroll_line",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-10:EMP-1003"
+     ],
+     "id": "q051",
+     "mrr": 1.0,
+     "question": "What was the net pay of Sunita Iyer in October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10:EMP-1003",
+      "payroll:2026-11:EMP-1003",
+      "payroll:2026-10:EMP-1001"
+     ],
+     "truth": "25441.94"
+    },
+    {
+     "answer": "26",
+     "category": "payroll_line",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-10:EMP-1004"
+     ],
+     "id": "q052",
+     "mrr": 1.0,
+     "question": "How many days was Ravi Kumar present in October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10:EMP-1004",
+      "payroll:2026-11:EMP-1004",
+      "payroll:2026-10:EMP-1001"
+     ],
+     "truth": "26"
+    },
+    {
+     "answer": "25",
+     "category": "payroll_line",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-11:EMP-1002"
+     ],
+     "id": "q053",
+     "mrr": 1.0,
+     "question": "How many days was Vikram Rao present in November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-11:EMP-1002",
+      "payroll:2026-10:EMP-1002",
+      "payroll:2026-11:EMP-1001"
+     ],
+     "truth": "25"
+    }
+   ],
+   "tokenizer": "baseline"
+  },
+  {
+   "by_category": {
+    "credit": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 0.625,
+     "n": 4,
+     "recall@1": 0.25,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "credit_entity": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "payroll_entity": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 2,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "payroll_line": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 5,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "payroll_total": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 2,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_fuel_amount": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 4,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_fuel_litres": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 4,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_recon": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 4,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_tender": {
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 4,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_top_fuel": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_total_amount": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 4,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_total_litres": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 7,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "shift_txns": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 2,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "tank": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 6,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "tank_entity": {
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "mrr": 1.0,
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    }
+   },
+   "k": 3,
+   "n": 53,
+   "overall": {
+    "exact": 0.9245,
+    "faithfulness": 1.0,
+    "mrr": 0.9717,
+    "recall@1": 0.9434,
+    "recall@3": 1.0,
+    "recall@5": 1.0
+   },
+   "per_question": [
+    {
+     "answer": "209.33",
+     "category": "shift_total_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-02"
+     ],
+     "id": "q001",
+     "mrr": 1.0,
+     "question": "How many litres of fuel were sold on 2026-11-02?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-02",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "209.33"
+    },
+    {
+     "answer": "185.08",
+     "category": "shift_total_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-11"
+     ],
+     "id": "q002",
+     "mrr": 1.0,
+     "question": "How many litres of fuel were sold on 11 October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-11",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "185.08"
+    },
+    {
+     "answer": "148.62",
+     "category": "shift_total_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-11"
+     ],
+     "id": "q003",
+     "mrr": 1.0,
+     "question": "How many litres of fuel were sold on 11 Nov 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-11",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "148.62"
+    },
+    {
+     "answer": "179.42",
+     "category": "shift_total_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-28"
+     ],
+     "id": "q004",
+     "mrr": 1.0,
+     "question": "How many litres of fuel were sold on September 28, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-28",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "179.42"
+    },
+    {
+     "answer": "188.76",
+     "category": "shift_total_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-01"
+     ],
+     "id": "q005",
+     "mrr": 1.0,
+     "question": "How many litres of fuel were sold on 2026-10-01?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-01",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "188.76"
+    },
+    {
+     "answer": "152.61",
+     "category": "shift_total_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-04"
+     ],
+     "id": "q006",
+     "mrr": 1.0,
+     "question": "How many litres of fuel were sold on 4 October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-04",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "152.61"
+    },
+    {
+     "answer": "154.88",
+     "category": "shift_total_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-07"
+     ],
+     "id": "q007",
+     "mrr": 1.0,
+     "question": "How many litres of fuel were sold on 7 Nov 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-07",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "154.88"
+    },
+    {
+     "answer": "16,320.77",
+     "category": "shift_total_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-29"
+     ],
+     "id": "q008",
+     "mrr": 1.0,
+     "question": "What was the total sales amount on September 29, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-29",
+      "shift:2026-09-22",
+      "shift:2026-10-26"
+     ],
+     "truth": "16320.77"
+    },
+    {
+     "answer": "14,001.02",
+     "category": "shift_total_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-19"
+     ],
+     "id": "q009",
+     "mrr": 1.0,
+     "question": "What was the total sales amount on 2026-11-19?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-19",
+      "shift:2026-09-22",
+      "shift:2026-10-26"
+     ],
+     "truth": "14001.02"
+    },
+    {
+     "answer": "21,256.85",
+     "category": "shift_total_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-24"
+     ],
+     "id": "q010",
+     "mrr": 1.0,
+     "question": "What was the total sales amount on 24 October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-24",
+      "shift:2026-09-22",
+      "shift:2026-10-26"
+     ],
+     "truth": "21256.85"
+    },
+    {
+     "answer": "16,347.40",
+     "category": "shift_total_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-05"
+     ],
+     "id": "q011",
+     "mrr": 1.0,
+     "question": "What was the total sales amount on 5 Oct 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-05",
+      "shift:2026-09-22",
+      "shift:2026-10-26"
+     ],
+     "truth": "16347.40"
+    },
+    {
+     "answer": "74.22",
+     "category": "shift_fuel_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-24"
+     ],
+     "id": "q012",
+     "mrr": 1.0,
+     "question": "How many litres of Petrol were sold on September 24, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-24",
+      "summary:tanks",
+      "shift:2026-09-22"
+     ],
+     "truth": "74.22"
+    },
+    {
+     "answer": "8,172.79",
+     "category": "shift_fuel_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-27"
+     ],
+     "id": "q013",
+     "mrr": 1.0,
+     "question": "What was the Diesel sales revenue on 2026-09-27?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-27",
+      "shift:2026-10-03",
+      "shift:2026-10-07"
+     ],
+     "truth": "8172.79"
+    },
+    {
+     "answer": "75.47",
+     "category": "shift_fuel_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-19"
+     ],
+     "id": "q014",
+     "mrr": 1.0,
+     "question": "How many litres of Petrol were sold on 19 October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-19",
+      "summary:tanks",
+      "shift:2026-09-22"
+     ],
+     "truth": "75.47"
+    },
+    {
+     "answer": "3,872.57",
+     "category": "shift_fuel_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-18"
+     ],
+     "id": "q015",
+     "mrr": 1.0,
+     "question": "What was the Diesel sales revenue on 18 Oct 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-18",
+      "shift:2026-10-03",
+      "shift:2026-10-07"
+     ],
+     "truth": "3872.57"
+    },
+    {
+     "answer": "52.47",
+     "category": "shift_fuel_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-26"
+     ],
+     "id": "q016",
+     "mrr": 1.0,
+     "question": "How many litres of Petrol were sold on September 26, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-26",
+      "summary:tanks",
+      "shift:2026-09-22"
+     ],
+     "truth": "52.47"
+    },
+    {
+     "answer": "9,529.27",
+     "category": "shift_fuel_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-07"
+     ],
+     "id": "q017",
+     "mrr": 1.0,
+     "question": "What was the Diesel sales revenue on 2026-10-07?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-07",
+      "shift:2026-10-03",
+      "shift:2026-10-28"
+     ],
+     "truth": "9529.27"
+    },
+    {
+     "answer": "89.00",
+     "category": "shift_fuel_litres",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-23"
+     ],
+     "id": "q018",
+     "mrr": 1.0,
+     "question": "How many litres of Petrol were sold on 23 November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-23",
+      "summary:tanks",
+      "shift:2026-09-22"
+     ],
+     "truth": "89.00"
+    },
+    {
+     "answer": "3,943.21",
+     "category": "shift_fuel_amount",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-27"
+     ],
+     "id": "q019",
+     "mrr": 1.0,
+     "question": "What was the Diesel sales revenue on 27 Oct 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-27",
+      "shift:2026-10-03",
+      "shift:2026-10-07"
+     ],
+     "truth": "3943.21"
+    },
+    {
+     "answer": "162.73",
+     "category": "shift_tender",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-18"
+     ],
+     "id": "q020",
+     "mrr": 1.0,
+     "question": "How much was sold by cash on November 18, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-18",
+      "shift:2026-09-22",
+      "shift:2026-10-26"
+     ],
+     "truth": "11470.77"
+    },
+    {
+     "answer": "113.92",
+     "category": "shift_tender",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-09-25"
+     ],
+     "id": "q021",
+     "mrr": 1.0,
+     "question": "How much was sold by card on 2026-09-25?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-09-25",
+      "shift:2026-09-22",
+      "shift:2026-10-26"
+     ],
+     "truth": "3685.28"
+    },
+    {
+     "answer": "175.32",
+     "category": "shift_tender",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-28"
+     ],
+     "id": "q022",
+     "mrr": 1.0,
+     "question": "How much was sold by UPI on 28 October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-28",
+      "shift:2026-09-22",
+      "shift:2026-10-26"
+     ],
+     "truth": "8177.26"
+    },
+    {
+     "answer": "15,000.00",
+     "category": "shift_tender",
+     "exact": 0.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-24"
+     ],
+     "id": "q023",
+     "mrr": 1.0,
+     "question": "How much was sold by credit on 24 Nov 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-24",
+      "credit:ravi-transports",
+      "credit:sunrise-logistics"
+     ],
+     "truth": "4706.87"
+    },
+    {
+     "answer": "Petrol",
+     "category": "shift_top_fuel",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-06"
+     ],
+     "id": "q024",
+     "mrr": 1.0,
+     "question": "Which fuel sold the most litres on October 6, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-06",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "Petrol"
+    },
+    {
+     "answer": "Diesel",
+     "category": "shift_top_fuel",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-01"
+     ],
+     "id": "q025",
+     "mrr": 1.0,
+     "question": "Which fuel sold the most litres on 2026-11-01?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-01",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "Diesel"
+    },
+    {
+     "answer": "Diesel",
+     "category": "shift_top_fuel",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-25"
+     ],
+     "id": "q026",
+     "mrr": 1.0,
+     "question": "Which fuel sold the most litres on 25 November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-25",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "Diesel"
+    },
+    {
+     "answer": "6",
+     "category": "shift_txns",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-10-29"
+     ],
+     "id": "q027",
+     "mrr": 1.0,
+     "question": "How many transactions were there on 29 Oct 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-10-29",
+      "shift:2026-09-22",
+      "shift:2026-10-26"
+     ],
+     "truth": "6"
+    },
+    {
+     "answer": "9",
+     "category": "shift_txns",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-29"
+     ],
+     "id": "q028",
+     "mrr": 1.0,
+     "question": "How many transactions were there on November 29, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-29",
+      "credit:sunrise-logistics",
+      "shift:2026-09-22"
+     ],
+     "truth": "9"
+    },
+    {
+     "answer": "231.17",
+     "category": "shift_recon",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-27"
+     ],
+     "id": "q029",
+     "mrr": 1.0,
+     "question": "What was the reconciliation total variance for the shift on 2026-11-27?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-27",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "231.17"
+    },
+    {
+     "answer": "383.74",
+     "category": "shift_recon",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-21"
+     ],
+     "id": "q030",
+     "mrr": 1.0,
+     "question": "What was the reconciliation total variance for the shift on 21 November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-21",
+      "credit:metro-cabs-cooperative",
+      "tank:HSD-16"
+     ],
+     "truth": "383.74"
+    },
+    {
+     "answer": "11.82",
+     "category": "shift_recon",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-24"
+     ],
+     "id": "q031",
+     "mrr": 1.0,
+     "question": "What was the reconciliation total variance for the shift on 24 Nov 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-24",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "11.82"
+    },
+    {
+     "answer": "15.26",
+     "category": "shift_recon",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "shift:2026-11-29"
+     ],
+     "id": "q032",
+     "mrr": 1.0,
+     "question": "What was the reconciliation total variance for the shift on November 29, 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "shift:2026-11-29",
+      "credit:sunrise-logistics",
+      "tank:HSD-16"
+     ],
+     "truth": "15.26"
+    },
+    {
+     "answer": "13,000.00",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:HSD-16"
+     ],
+     "id": "q033",
+     "mrr": 1.0,
+     "question": "What is the current recorded stock in tank HSD-16?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:HSD-16",
+      "summary:tanks",
+      "tank:HSD-22"
+     ],
+     "truth": "13000.00"
+    },
+    {
+     "answer": "9,279.53",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:HSD-22"
+     ],
+     "id": "q034",
+     "mrr": 1.0,
+     "question": "What is the current recorded stock in tank HSD-22?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:HSD-22",
+      "summary:tanks",
+      "tank:HSD-16"
+     ],
+     "truth": "9279.53"
+    },
+    {
+     "answer": "13,000.00",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:MS-16"
+     ],
+     "id": "q035",
+     "mrr": 1.0,
+     "question": "What is the current recorded stock in tank MS-16?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:MS-16",
+      "summary:tanks",
+      "tank:MS-22"
+     ],
+     "truth": "13000.00"
+    },
+    {
+     "answer": "5,540.45",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:MS-22"
+     ],
+     "id": "q036",
+     "mrr": 1.0,
+     "question": "What is the current recorded stock in tank MS-22?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:MS-22",
+      "summary:tanks",
+      "tank:MS-16"
+     ],
+     "truth": "5540.45"
+    },
+    {
+     "answer": "65.00",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:HSD-16"
+     ],
+     "id": "q037",
+     "mrr": 1.0,
+     "question": "What is the fill level percent of tank HSD-16?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:HSD-16",
+      "tank:HSD-22",
+      "tank:MS-16"
+     ],
+     "truth": "65.00"
+    },
+    {
+     "answer": "46.40",
+     "category": "tank",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "tank:HSD-22"
+     ],
+     "id": "q038",
+     "mrr": 1.0,
+     "question": "What is the fill level percent of tank HSD-22?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "tank:HSD-22",
+      "tank:HSD-16",
+      "tank:MS-22"
+     ],
+     "truth": "46.40"
+    },
+    {
+     "answer": "MS-22",
+     "category": "tank_entity",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "summary:tanks"
+     ],
+     "id": "q039",
+     "mrr": 1.0,
+     "question": "Which tank has the lowest stock?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "summary:tanks",
+      "tank:HSD-16",
+      "tank:MS-16"
+     ],
+     "truth": "MS-22"
+    },
+    {
+     "answer": "18,023.09",
+     "category": "credit",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "credit:metro-cabs-cooperative"
+     ],
+     "id": "q040",
+     "mrr": 0.5,
+     "question": "What is the outstanding balance of Metro Cabs Cooperative?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "summary:credit",
+      "credit:metro-cabs-cooperative",
+      "credit:ravi-transports"
+     ],
+     "truth": "18023.09"
+    },
+    {
+     "answer": "30,959.39",
+     "category": "credit",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "credit:ravi-transports"
+     ],
+     "id": "q041",
+     "mrr": 0.5,
+     "question": "What is the outstanding balance of Ravi Transports?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "summary:credit",
+      "credit:ravi-transports",
+      "credit:sunrise-logistics"
+     ],
+     "truth": "30959.39"
+    },
+    {
+     "answer": "14,906.34",
+     "category": "credit",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "credit:sunrise-logistics"
+     ],
+     "id": "q042",
+     "mrr": 0.5,
+     "question": "What is the outstanding balance of Sunrise Logistics?",
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "summary:credit",
+      "credit:sunrise-logistics",
+      "credit:ravi-transports"
+     ],
+     "truth": "14906.34"
+    },
+    {
+     "answer": "10,000.00",
+     "category": "credit",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "credit:metro-cabs-cooperative"
+     ],
+     "id": "q043",
+     "mrr": 1.0,
+     "question": "What is the credit limit of Metro Cabs Cooperative?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "credit:metro-cabs-cooperative",
+      "summary:credit",
+      "credit:ravi-transports"
+     ],
+     "truth": "10000.00"
+    },
+    {
+     "answer": "Ravi Transports",
+     "category": "credit_entity",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "summary:credit"
+     ],
+     "id": "q044",
+     "mrr": 1.0,
+     "question": "Which customer has the highest outstanding balance?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "summary:credit",
+      "credit:ravi-transports",
+      "credit:sunrise-logistics"
+     ],
+     "truth": "Ravi Transports"
+    },
+    {
+     "answer": "137,496.77",
+     "category": "payroll_total",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-10"
+     ],
+     "id": "q045",
+     "mrr": 1.0,
+     "question": "What was the total net pay for October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10",
+      "payroll:2026-10:EMP-1001",
+      "payroll:2026-10:EMP-1002"
+     ],
+     "truth": "137496.77"
+    },
+    {
+     "answer": "Anita Sharma",
+     "category": "payroll_entity",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-10"
+     ],
+     "id": "q046",
+     "mrr": 1.0,
+     "question": "Who had the highest net pay in October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10",
+      "payroll:2026-11",
+      "payroll:2026-10:EMP-1001"
+     ],
+     "truth": "Anita Sharma"
+    },
+    {
+     "answer": "140,066.67",
+     "category": "payroll_total",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-11"
+     ],
+     "id": "q047",
+     "mrr": 1.0,
+     "question": "What was the total net pay for November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-11",
+      "payroll:2026-11:EMP-1001",
+      "payroll:2026-11:EMP-1002"
+     ],
+     "truth": "140066.67"
+    },
+    {
+     "answer": "Anita Sharma",
+     "category": "payroll_entity",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-11"
+     ],
+     "id": "q048",
+     "mrr": 1.0,
+     "question": "Who had the highest net pay in November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-11",
+      "payroll:2026-10",
+      "payroll:2026-11:EMP-1001"
+     ],
+     "truth": "Anita Sharma"
+    },
+    {
+     "answer": "15,129.03",
+     "category": "payroll_line",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-10:EMP-1005"
+     ],
+     "id": "q049",
+     "mrr": 1.0,
+     "question": "What was the net pay of Deepak Singh in October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10:EMP-1005",
+      "payroll:2026-11:EMP-1005",
+      "payroll:2026-10"
+     ],
+     "truth": "15129.03"
+    },
+    {
+     "answer": "31,016.67",
+     "category": "payroll_line",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-11:EMP-1002"
+     ],
+     "id": "q050",
+     "mrr": 1.0,
+     "question": "What was the net pay of Vikram Rao in November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-11:EMP-1002",
+      "payroll:2026-10:EMP-1002",
+      "payroll:2026-11"
+     ],
+     "truth": "31016.67"
+    },
+    {
+     "answer": "25,441.94",
+     "category": "payroll_line",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-10:EMP-1003"
+     ],
+     "id": "q051",
+     "mrr": 1.0,
+     "question": "What was the net pay of Sunita Iyer in October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10:EMP-1003",
+      "payroll:2026-11:EMP-1003",
+      "payroll:2026-10"
+     ],
+     "truth": "25441.94"
+    },
+    {
+     "answer": "26",
+     "category": "payroll_line",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-10:EMP-1004"
+     ],
+     "id": "q052",
+     "mrr": 1.0,
+     "question": "How many days was Ravi Kumar present in October 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-10:EMP-1004",
+      "payroll:2026-11:EMP-1004",
+      "payroll:2026-10:EMP-1001"
+     ],
+     "truth": "26"
+    },
+    {
+     "answer": "25",
+     "category": "payroll_line",
+     "exact": 1.0,
+     "faithfulness": 1.0,
+     "gold_docs": [
+      "payroll:2026-11:EMP-1002"
+     ],
+     "id": "q053",
+     "mrr": 1.0,
+     "question": "How many days was Vikram Rao present in November 2026?",
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "retrieved": [
+      "payroll:2026-11:EMP-1002",
+      "payroll:2026-10:EMP-1002",
+      "payroll:2026-11:EMP-1001"
+     ],
+     "truth": "25"
+    }
+   ],
+   "tokenizer": "improved"
+  }
+ ]
+}

@@ -1,0 +1,532 @@
+[
+ {
+  "id": "q001",
+  "category": "shift_total_litres",
+  "question": "How many litres of fuel were sold on 2026-11-02?",
+  "truth": "209.33",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-02"
+  ]
+ },
+ {
+  "id": "q002",
+  "category": "shift_total_litres",
+  "question": "How many litres of fuel were sold on 11 October 2026?",
+  "truth": "185.08",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-11"
+  ]
+ },
+ {
+  "id": "q003",
+  "category": "shift_total_litres",
+  "question": "How many litres of fuel were sold on 11 Nov 2026?",
+  "truth": "148.62",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-11"
+  ]
+ },
+ {
+  "id": "q004",
+  "category": "shift_total_litres",
+  "question": "How many litres of fuel were sold on September 28, 2026?",
+  "truth": "179.42",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-09-28"
+  ]
+ },
+ {
+  "id": "q005",
+  "category": "shift_total_litres",
+  "question": "How many litres of fuel were sold on 2026-10-01?",
+  "truth": "188.76",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-01"
+  ]
+ },
+ {
+  "id": "q006",
+  "category": "shift_total_litres",
+  "question": "How many litres of fuel were sold on 4 October 2026?",
+  "truth": "152.61",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-04"
+  ]
+ },
+ {
+  "id": "q007",
+  "category": "shift_total_litres",
+  "question": "How many litres of fuel were sold on 7 Nov 2026?",
+  "truth": "154.88",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-07"
+  ]
+ },
+ {
+  "id": "q008",
+  "category": "shift_total_amount",
+  "question": "What was the total sales amount on September 29, 2026?",
+  "truth": "16320.77",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-09-29"
+  ]
+ },
+ {
+  "id": "q009",
+  "category": "shift_total_amount",
+  "question": "What was the total sales amount on 2026-11-19?",
+  "truth": "14001.02",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-19"
+  ]
+ },
+ {
+  "id": "q010",
+  "category": "shift_total_amount",
+  "question": "What was the total sales amount on 24 October 2026?",
+  "truth": "21256.85",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-24"
+  ]
+ },
+ {
+  "id": "q011",
+  "category": "shift_total_amount",
+  "question": "What was the total sales amount on 5 Oct 2026?",
+  "truth": "16347.40",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-05"
+  ]
+ },
+ {
+  "id": "q012",
+  "category": "shift_fuel_litres",
+  "question": "How many litres of Petrol were sold on September 24, 2026?",
+  "truth": "74.22",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-09-24"
+  ]
+ },
+ {
+  "id": "q013",
+  "category": "shift_fuel_amount",
+  "question": "What was the Diesel sales revenue on 2026-09-27?",
+  "truth": "8172.79",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-09-27"
+  ]
+ },
+ {
+  "id": "q014",
+  "category": "shift_fuel_litres",
+  "question": "How many litres of Petrol were sold on 19 October 2026?",
+  "truth": "75.47",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-19"
+  ]
+ },
+ {
+  "id": "q015",
+  "category": "shift_fuel_amount",
+  "question": "What was the Diesel sales revenue on 18 Oct 2026?",
+  "truth": "3872.57",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-18"
+  ]
+ },
+ {
+  "id": "q016",
+  "category": "shift_fuel_litres",
+  "question": "How many litres of Petrol were sold on September 26, 2026?",
+  "truth": "52.47",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-09-26"
+  ]
+ },
+ {
+  "id": "q017",
+  "category": "shift_fuel_amount",
+  "question": "What was the Diesel sales revenue on 2026-10-07?",
+  "truth": "9529.27",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-07"
+  ]
+ },
+ {
+  "id": "q018",
+  "category": "shift_fuel_litres",
+  "question": "How many litres of Petrol were sold on 23 November 2026?",
+  "truth": "89.00",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-23"
+  ]
+ },
+ {
+  "id": "q019",
+  "category": "shift_fuel_amount",
+  "question": "What was the Diesel sales revenue on 27 Oct 2026?",
+  "truth": "3943.21",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-27"
+  ]
+ },
+ {
+  "id": "q020",
+  "category": "shift_tender",
+  "question": "How much was sold by cash on November 18, 2026?",
+  "truth": "11470.77",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-18"
+  ]
+ },
+ {
+  "id": "q021",
+  "category": "shift_tender",
+  "question": "How much was sold by card on 2026-09-25?",
+  "truth": "3685.28",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-09-25"
+  ]
+ },
+ {
+  "id": "q022",
+  "category": "shift_tender",
+  "question": "How much was sold by UPI on 28 October 2026?",
+  "truth": "8177.26",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-28"
+  ]
+ },
+ {
+  "id": "q023",
+  "category": "shift_tender",
+  "question": "How much was sold by credit on 24 Nov 2026?",
+  "truth": "4706.87",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-24"
+  ]
+ },
+ {
+  "id": "q024",
+  "category": "shift_top_fuel",
+  "question": "Which fuel sold the most litres on October 6, 2026?",
+  "truth": "Petrol",
+  "kind": "entity",
+  "gold_docs": [
+   "shift:2026-10-06"
+  ]
+ },
+ {
+  "id": "q025",
+  "category": "shift_top_fuel",
+  "question": "Which fuel sold the most litres on 2026-11-01?",
+  "truth": "Diesel",
+  "kind": "entity",
+  "gold_docs": [
+   "shift:2026-11-01"
+  ]
+ },
+ {
+  "id": "q026",
+  "category": "shift_top_fuel",
+  "question": "Which fuel sold the most litres on 25 November 2026?",
+  "truth": "Diesel",
+  "kind": "entity",
+  "gold_docs": [
+   "shift:2026-11-25"
+  ]
+ },
+ {
+  "id": "q027",
+  "category": "shift_txns",
+  "question": "How many transactions were there on 29 Oct 2026?",
+  "truth": "6",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-10-29"
+  ]
+ },
+ {
+  "id": "q028",
+  "category": "shift_txns",
+  "question": "How many transactions were there on November 29, 2026?",
+  "truth": "9",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-29"
+  ]
+ },
+ {
+  "id": "q029",
+  "category": "shift_recon",
+  "question": "What was the reconciliation total variance for the shift on 2026-11-27?",
+  "truth": "231.17",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-27"
+  ]
+ },
+ {
+  "id": "q030",
+  "category": "shift_recon",
+  "question": "What was the reconciliation total variance for the shift on 21 November 2026?",
+  "truth": "383.74",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-21"
+  ]
+ },
+ {
+  "id": "q031",
+  "category": "shift_recon",
+  "question": "What was the reconciliation total variance for the shift on 24 Nov 2026?",
+  "truth": "11.82",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-24"
+  ]
+ },
+ {
+  "id": "q032",
+  "category": "shift_recon",
+  "question": "What was the reconciliation total variance for the shift on November 29, 2026?",
+  "truth": "15.26",
+  "kind": "number",
+  "gold_docs": [
+   "shift:2026-11-29"
+  ]
+ },
+ {
+  "id": "q033",
+  "category": "tank",
+  "question": "What is the current recorded stock in tank HSD-16?",
+  "truth": "13000.00",
+  "kind": "number",
+  "gold_docs": [
+   "tank:HSD-16"
+  ]
+ },
+ {
+  "id": "q034",
+  "category": "tank",
+  "question": "What is the current recorded stock in tank HSD-22?",
+  "truth": "9279.53",
+  "kind": "number",
+  "gold_docs": [
+   "tank:HSD-22"
+  ]
+ },
+ {
+  "id": "q035",
+  "category": "tank",
+  "question": "What is the current recorded stock in tank MS-16?",
+  "truth": "13000.00",
+  "kind": "number",
+  "gold_docs": [
+   "tank:MS-16"
+  ]
+ },
+ {
+  "id": "q036",
+  "category": "tank",
+  "question": "What is the current recorded stock in tank MS-22?",
+  "truth": "5540.45",
+  "kind": "number",
+  "gold_docs": [
+   "tank:MS-22"
+  ]
+ },
+ {
+  "id": "q037",
+  "category": "tank",
+  "question": "What is the fill level percent of tank HSD-16?",
+  "truth": "65.00",
+  "kind": "number",
+  "gold_docs": [
+   "tank:HSD-16"
+  ]
+ },
+ {
+  "id": "q038",
+  "category": "tank",
+  "question": "What is the fill level percent of tank HSD-22?",
+  "truth": "46.40",
+  "kind": "number",
+  "gold_docs": [
+   "tank:HSD-22"
+  ]
+ },
+ {
+  "id": "q039",
+  "category": "tank_entity",
+  "question": "Which tank has the lowest stock?",
+  "truth": "MS-22",
+  "kind": "entity",
+  "gold_docs": [
+   "summary:tanks"
+  ]
+ },
+ {
+  "id": "q040",
+  "category": "credit",
+  "question": "What is the outstanding balance of Metro Cabs Cooperative?",
+  "truth": "18023.09",
+  "kind": "number",
+  "gold_docs": [
+   "credit:metro-cabs-cooperative"
+  ]
+ },
+ {
+  "id": "q041",
+  "category": "credit",
+  "question": "What is the outstanding balance of Ravi Transports?",
+  "truth": "30959.39",
+  "kind": "number",
+  "gold_docs": [
+   "credit:ravi-transports"
+  ]
+ },
+ {
+  "id": "q042",
+  "category": "credit",
+  "question": "What is the outstanding balance of Sunrise Logistics?",
+  "truth": "14906.34",
+  "kind": "number",
+  "gold_docs": [
+   "credit:sunrise-logistics"
+  ]
+ },
+ {
+  "id": "q043",
+  "category": "credit",
+  "question": "What is the credit limit of Metro Cabs Cooperative?",
+  "truth": "10000.00",
+  "kind": "number",
+  "gold_docs": [
+   "credit:metro-cabs-cooperative"
+  ]
+ },
+ {
+  "id": "q044",
+  "category": "credit_entity",
+  "question": "Which customer has the highest outstanding balance?",
+  "truth": "Ravi Transports",
+  "kind": "entity",
+  "gold_docs": [
+   "summary:credit"
+  ]
+ },
+ {
+  "id": "q045",
+  "category": "payroll_total",
+  "question": "What was the total net pay for October 2026?",
+  "truth": "137496.77",
+  "kind": "number",
+  "gold_docs": [
+   "payroll:2026-10"
+  ]
+ },
+ {
+  "id": "q046",
+  "category": "payroll_entity",
+  "question": "Who had the highest net pay in October 2026?",
+  "truth": "Anita Sharma",
+  "kind": "entity",
+  "gold_docs": [
+   "payroll:2026-10"
+  ]
+ },
+ {
+  "id": "q047",
+  "category": "payroll_total",
+  "question": "What was the total net pay for November 2026?",
+  "truth": "140066.67",
+  "kind": "number",
+  "gold_docs": [
+   "payroll:2026-11"
+  ]
+ },
+ {
+  "id": "q048",
+  "category": "payroll_entity",
+  "question": "Who had the highest net pay in November 2026?",
+  "truth": "Anita Sharma",
+  "kind": "entity",
+  "gold_docs": [
+   "payroll:2026-11"
+  ]
+ },
+ {
+  "id": "q049",
+  "category": "payroll_line",
+  "question": "What was the net pay of Deepak Singh in October 2026?",
+  "truth": "15129.03",
+  "kind": "number",
+  "gold_docs": [
+   "payroll:2026-10:EMP-1005"
+  ]
+ },
+ {
+  "id": "q050",
+  "category": "payroll_line",
+  "question": "What was the net pay of Vikram Rao in November 2026?",
+  "truth": "31016.67",
+  "kind": "number",
+  "gold_docs": [
+   "payroll:2026-11:EMP-1002"
+  ]
+ },
+ {
+  "id": "q051",
+  "category": "payroll_line",
+  "question": "What was the net pay of Sunita Iyer in October 2026?",
+  "truth": "25441.94",
+  "kind": "number",
+  "gold_docs": [
+   "payroll:2026-10:EMP-1003"
+  ]
+ },
+ {
+  "id": "q052",
+  "category": "payroll_line",
+  "question": "How many days was Ravi Kumar present in October 2026?",
+  "truth": "26",
+  "kind": "number",
+  "gold_docs": [
+   "payroll:2026-10:EMP-1004"
+  ]
+ },
+ {
+  "id": "q053",
+  "category": "payroll_line",
+  "question": "How many days was Vikram Rao present in November 2026?",
+  "truth": "25",
+  "kind": "number",
+  "gold_docs": [
+   "payroll:2026-11:EMP-1002"
+  ]
+ }
+]
