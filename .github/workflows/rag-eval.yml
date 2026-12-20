@@ -1,0 +1,44 @@
+name: RAG eval (offline)
+
+# Offline evaluation of ai/erp_assistant: seeds the FAKE demo DB, builds documents + a
+# computed golden set, runs BM25 retrieval + the extractive answerer, and fails the PR if
+# a metric drops below ai/erp_assistant/thresholds.json. No network, no API keys, no
+# Gemini (the optional LLM path is never exercised here).
+on:
+  pull_request:
+    paths:
+      - "ai/**"
+      - "scripts/seed_demo_data.py"
+      - "app/models/**"
+      - ".github/workflows/rag-eval.yml"
+
+jobs:
+  rag-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # Only what the seeder + tests import; versions match requirements.lock.
+      - name: Install minimal dependencies
+        run: pip install SQLAlchemy==2.0.52 alembic==1.19.1 pydantic==2.12.5 pydantic-settings==2.15.0 pytest==9.0.3
+
+      - name: Unit tests
+        run: python -m pytest ai -q -p no:cacheprovider
+
+      - name: Golden-set evaluation (offline)
+        run: python -m ai.erp_assistant.eval --out "$RUNNER_TEMP/rag-results" --thresholds ai/erp_assistant/thresholds.json
+
+      - name: Job summary
+        if: always()
+        run: cat "$RUNNER_TEMP/rag-results/results.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rag-eval-results
+          path: ${{ runner.temp }}/rag-results
