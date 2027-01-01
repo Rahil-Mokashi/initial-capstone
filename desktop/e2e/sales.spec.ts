@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, showTankNumbers, signIn, test, setupPump } from './fixtures';
+import { expect, showTankNumbers, signIn, test, setupPump, openScreen } from './fixtures';
 
 test('record a sale, see the stock fall, open the receipt preview and save the receipt PDF', async ({
   launched,
@@ -14,7 +14,7 @@ test('record a sale, see the stock fall, open the receipt preview and save the r
     process.env.PPERP_E2E_SAVE_DIR = dir as string;
   }, saveDir);
 
-  await page.getByRole('link', { name: 'Sales', exact: true }).click();
+  await openScreen(page, 'Operations', 'Bills', 'All Bills');
   await page.getByRole('button', { name: /Record sale/ }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Shift').selectOption({ index: 1 });
@@ -47,7 +47,7 @@ test('record a sale, see the stock fall, open the receipt preview and save the r
   expect(existsSync(saved)).toBe(true);
   expect(readFileSync(saved).subarray(0, 4).toString()).toBe('%PDF');
 
-  await page.getByRole('link', { name: 'Tanks' }).click();
+  await openScreen(page, 'Masters', 'Fuel, Tanks & Nozzles', 'Tanks');
   await showTankNumbers(page);
   await expect(
     page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'T1' }) }),

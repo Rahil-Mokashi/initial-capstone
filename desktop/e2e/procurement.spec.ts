@@ -1,4 +1,4 @@
-import { expect, showTankNumbers, signIn, test } from './fixtures';
+import { expect, showTankNumbers, signIn, test, openScreen } from './fixtures';
 
 test('supplier, purchase order, tanker unloaded into the tank, invoice, payment', async ({
   launched,
@@ -7,7 +7,8 @@ test('supplier, purchase order, tanker unloaded into the tank, invoice, payment'
   await signIn(page, 'manager1');
 
   // Supplier
-  await page.getByRole('link', { name: 'Suppliers' }).click();
+  await openScreen(page, 'Masters', 'Suppliers & Purchases');
+  await page.getByRole('tab', { name: 'Suppliers' }).click();
   await page.getByRole('button', { name: /Add supplier/ }).click();
   await page.getByRole('dialog').getByLabel('Name').fill('Indian Oil');
   await page.getByRole('dialog').getByRole('button', { name: 'Save' }).click();
@@ -49,14 +50,14 @@ test('supplier, purchase order, tanker unloaded into the tank, invoice, payment'
   await expect(page.getByText('1,000.000 L')).toBeVisible();
 
   // The tank now holds the received fuel
-  await page.getByRole('link', { name: 'Tanks' }).click();
+  await openScreen(page, 'Masters', 'Fuel, Tanks & Nozzles', 'Tanks');
   await showTankNumbers(page);
   await expect(
     page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'T1' }) }),
   ).toContainText('3,500.500');
 
   // Invoice and payment
-  await page.getByRole('link', { name: 'Procurement', exact: true }).click();
+  await openScreen(page, 'Masters', 'Suppliers & Purchases');
   await page.getByRole('tab', { name: 'Invoices' }).click();
   await page.getByRole('button', { name: /Record invoice/ }).click();
   dialog = page.getByRole('dialog');

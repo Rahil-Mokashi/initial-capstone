@@ -1,4 +1,4 @@
-import { expect, signIn, test } from './fixtures';
+import { expect, signIn, test, openScreen } from './fixtures';
 
 test('mark attendance, correct it, then an approved leave writes its days into attendance', async ({
   launched,
@@ -6,7 +6,7 @@ test('mark attendance, correct it, then an approved leave writes its days into a
   const { page } = launched;
   await signIn(page, 'manager1');
 
-  await page.getByRole('link', { name: 'Attendance' }).click();
+  await openScreen(page, 'Operations', 'Attendance', 'Attendance');
   const row = page.getByRole('row', { name: /Ravi Kumar/ });
   await row.getByRole('button', { name: 'Mark Ravi Kumar present' }).click();
   await expect(row).toContainText('Present');
@@ -18,7 +18,7 @@ test('mark attendance, correct it, then an approved leave writes its days into a
   await expect(row).toContainText('Yes'); // corrected
 
   // Leave for tomorrow
-  await page.getByRole('link', { name: 'Leave' }).click();
+  await openScreen(page, 'Operations', 'Attendance', 'Leave');
   await page.getByRole('button', { name: /Request leave/ }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Employee').selectOption({ index: 1 });
@@ -33,7 +33,7 @@ test('mark attendance, correct it, then an approved leave writes its days into a
   await page.getByRole('dialog').getByRole('button', { name: 'Approve' }).click();
   await expect(page.getByRole('row', { name: /Ravi Kumar/ })).toContainText('Approved');
 
-  await page.getByRole('link', { name: 'Attendance' }).click();
+  await openScreen(page, 'Operations', 'Attendance', 'Attendance');
   await page.getByLabel('Date').fill(iso);
   await expect(page.getByRole('row', { name: /Ravi Kumar/ })).toContainText('Leave');
 });

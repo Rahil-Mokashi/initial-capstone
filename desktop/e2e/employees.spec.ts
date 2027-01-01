@@ -1,4 +1,4 @@
-import { expect, signIn, test } from './fixtures';
+import { expect, signIn, test, openScreen } from './fixtures';
 
 test.describe('employees', () => {
   test('add, change status with a reason, attach a document, record an exit', async ({
@@ -6,7 +6,7 @@ test.describe('employees', () => {
   }) => {
     const { page } = launched;
     await signIn(page, 'manager1');
-    await page.getByRole('link', { name: 'Employees' }).click();
+    await openScreen(page, 'Masters', 'Staff & Salary|Employees');
     await expect(page.getByRole('heading', { level: 1, name: 'Employees' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'EMP-0001' })).toBeVisible();
 

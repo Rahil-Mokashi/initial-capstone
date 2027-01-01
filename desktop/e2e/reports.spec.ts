@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, setupPump, signIn, test } from './fixtures';
+import { expect, setupPump, signIn, test, openScreen } from './fixtures';
 
 test('open the sales report, filter by date, preview it and save PDF, Excel and CSV', async ({
   launched,
@@ -23,7 +23,7 @@ test('open the sales report, filter by date, preview it and save PDF, Excel and 
     process.env.PPERP_E2E_SAVE_DIR = dir as string;
   }, saveDir);
 
-  await page.getByRole('link', { name: 'Reports' }).click();
+  await openScreen(page, 'Reports', 'All Reports');
   await expect(page.getByRole('heading', { level: 1, name: 'Reports' })).toBeVisible();
   await page.getByRole('link', { name: 'Sales Report' }).click();
   const table = page.getByRole('table', { name: 'Sales Report' });

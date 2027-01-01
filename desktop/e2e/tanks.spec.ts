@@ -186,10 +186,11 @@ test.describe('permissions', () => {
   test('an attendant has no tanks access and is told so', async ({ launched }) => {
     const { page } = launched;
     await signIn(page, 'attendant1');
-    // The role has no inventory permission, so the sidebar has no Tanks link; going there directly is refused by the server.
-    await expect(
-      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Tanks' }),
-    ).toHaveCount(0);
+    // The role has no inventory permission, so no tab or menu line leads to Tanks; going there directly is refused by the server.
+    await page.evaluate(() => (location.hash = '#/menu/masters'));
+    const masters = page.getByRole('list', { name: 'Masters sections' });
+    await expect(masters.getByRole('link', { name: /^Fuel Prices/ })).toBeVisible();
+    await expect(masters.getByRole('link', { name: /Tanks/ })).toHaveCount(0);
     await page.evaluate(() => {
       location.hash = '#/tanks';
     });
@@ -238,7 +239,7 @@ test.describe('logout and one instance of the module', () => {
   }) => {
     const { page, app } = launched;
     await signIn(page, 'manager1');
-    const nav = page.getByRole('navigation', { name: 'Main' });
+    const nav = page.getByRole('navigation', { name: 'Section' });
     for (let i = 0; i < 5; i++) await nav.getByRole('link', { name: 'Tanks' }).click();
     await expect(page.getByRole('heading', { level: 1, name: /Tanks & Inventory/ })).toHaveCount(1);
     await page.getByRole('button', { name: /add tank/i }).dblclick();

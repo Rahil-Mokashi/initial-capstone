@@ -1,11 +1,11 @@
-import { expect, signIn, test } from './fixtures';
+import { expect, signIn, test, openScreen } from './fixtures';
 
 test('an admin adds a user, deactivates them with no reason typed', async ({
   launched,
 }) => {
   const { page } = launched;
   await signIn(page, 'admin1');
-  await page.getByRole('link', { name: 'Users' }).click();
+  await openScreen(page, 'Settings', 'Users & Devices', 'Users');
   await expect(page.getByRole('heading', { level: 1, name: 'Users' })).toBeVisible();
 
   await page.getByRole('button', { name: /Add user/ }).click();

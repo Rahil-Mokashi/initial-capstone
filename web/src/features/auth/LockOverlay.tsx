@@ -1,5 +1,6 @@
 import { Lock } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { friendlyMessage } from '@/api/errors';
 import { useAuth } from '@/auth/AuthContext';
 import { Button } from '@/components/ui/Button';
@@ -12,6 +13,7 @@ import { TextField } from '@/components/ui/Field';
  */
 export function LockOverlay() {
   const { user, unlock, logout } = useAuth();
+  const navigate = useNavigate();
   const [usePin, setUsePin] = useState(false);
   const [credential, setCredential] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -92,7 +94,11 @@ export function LockOverlay() {
             {usePin ? 'Use password instead' : 'Use PIN instead'}
           </Button>
         )}
-        <Button variant="ghost" onClick={() => void logout()}>
+        <Button variant="ghost" onClick={() => {
+            navigate('/'); // the next person starts at the home cards
+            void logout();
+          }}
+        >
           Sign out instead
         </Button>
       </form>

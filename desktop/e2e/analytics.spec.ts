@@ -1,4 +1,4 @@
-import { expect, setupPump, signIn, test } from './fixtures';
+import { expect, setupPump, signIn, test, openScreen } from './fixtures';
 
 test('business insights: revenue for the period and a forecast per fuel', async ({ launched }) => {
   const { page } = launched;
@@ -15,7 +15,7 @@ test('business insights: revenue for the period and a forecast per fuel', async 
     employee_id: pump.employeeId,
   });
 
-  await page.getByRole('link', { name: 'Reports' }).click();
+  await openScreen(page, 'Reports', 'All Reports');
   await page.getByRole('link', { name: /Business Insights/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Business Insights' })).toBeVisible();
   const table = page.getByRole('table', { name: /Business Performance - Day/ });

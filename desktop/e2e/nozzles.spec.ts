@@ -1,11 +1,11 @@
-import { expect, signIn, test } from './fixtures';
+import { expect, signIn, test, openScreen } from './fixtures';
 
 test('a manager adds a dispenser and a nozzle, then puts the nozzle in maintenance', async ({
   launched,
 }) => {
   const { page } = launched;
   await signIn(page, 'manager1');
-  await page.getByRole('link', { name: 'Nozzles & Dispensers' }).click();
+  await openScreen(page, 'Masters', 'Fuel, Tanks & Nozzles', 'Nozzles & Dispensers');
 
   await page.getByRole('button', { name: /Add dispenser/ }).click();
   await page.getByRole('dialog').getByLabel('Code').fill('D1');

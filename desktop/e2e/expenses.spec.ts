@@ -1,9 +1,9 @@
-import { expect, signIn, test } from './fixtures';
+import { expect, signIn, test, openScreen } from './fixtures';
 
 test('add a category, record an expense, then approve it', async ({ launched }) => {
   const { page } = launched;
   await signIn(page, 'manager1');
-  await page.getByRole('link', { name: 'Expenses' }).click();
+  await openScreen(page, 'Operations', 'Expenses');
 
   await page.getByRole('tab', { name: 'Categories' }).click();
   await page.getByRole('button', { name: /Add category/ }).click();

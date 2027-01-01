@@ -1,9 +1,11 @@
-import { apiAs, expect, PASSWORD, signIn, test } from './fixtures';
+import { apiAs, expect, PASSWORD, signIn, test, openScreen } from './fixtures';
 
 test('dashboard, set a PIN, lock and unlock, sign in with the PIN', async ({ launched }) => {
   const { page } = launched;
   await signIn(page, 'manager1', PASSWORD, { home: true });
   await expect(page.getByRole('heading', { level: 1, name: /Good (morning|afternoon|evening), Manager1/ })).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Where to go' }).getByRole('link')).toHaveCount(4);
+  await openScreen(page, 'Reports', 'Today’s Figures');
   await expect(page.getByText('Live tank levels')).toBeVisible();
   await expect(page.getByText(/Offline — Local Only/)).toHaveCount(0); // the chip was removed
 

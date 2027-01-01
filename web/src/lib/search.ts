@@ -1,7 +1,7 @@
 // The top-bar search: pages and actions the signed-in role can open, plus the records the server sent (it only sends what the role may
 // see). Matching forgives typos ("employes", "nozel"), partial words and letters left out ("dsl"), and knows the pump's other words
 // for things (petrol = MS, diesel = HSD, salary = payroll, udhaar = credit). Everything happens in the browser; nothing leaves the PC.
-import { visibleGroups } from '@/components/nav';
+import { visibleCards } from '@/components/nav';
 
 export interface SearchEntry {
   /** Page | Action | Employee | User | Customer | Vehicle | Nozzle | Dispenser | Tank | Supplier */
@@ -124,10 +124,10 @@ export function search(entries: SearchEntry[], query: string, limit = 8): Search
 
 /** Every screen and action this role can open. Same rules as the sidebar, so it never offers a door that is closed. */
 export function pageEntries(can: (permission: string) => boolean, role?: string | null): SearchEntry[] {
-  const pages: SearchEntry[] = visibleGroups(can, role).flatMap((g) =>
-    g.items
-      .filter((i) => i.to)
-      .map((i) => ({ kind: 'Page', label: i.label, hint: g.label, to: i.to! })),
+  const pages: SearchEntry[] = visibleCards(can, role).flatMap((card) =>
+    card.sections.flatMap((section) =>
+      section.screens.map((s) => ({ kind: 'Page', label: s.label, hint: section.label, to: s.to, keywords: s.keywords })),
+    ),
   );
   const actions: SearchEntry[] = ACTIONS.filter((a) => can(a.permission)).map((a) => ({
     kind: 'Action', label: a.label, to: a.to, keywords: a.keywords,

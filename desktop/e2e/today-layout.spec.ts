@@ -1,5 +1,5 @@
 import type { Page, Route } from '@playwright/test';
-import { expect, signIn, test } from './fixtures';
+import { expect, signIn, test, openScreen } from './fixtures';
 
 // Huge figures must stay inside their boxes at the two screen sizes the pump uses, in light and in dark.
 // The numbers are swapped into the REAL responses on the way in, so every other part of the page is genuine.
@@ -61,6 +61,9 @@ for (const size of [
       await useBigFigures(page);
       await signIn(page, 'owner1', undefined, { home: true });
       await expect(page.getByRole('heading', { level: 1, name: /Good (morning|afternoon|evening)/ })).toBeVisible();
+      expect(await overflowing(page)).toEqual([]);
+      await page.screenshot({ path: `test-results/home-${size.width}-${theme}.png`, fullPage: true });
+      await openScreen(page, 'Reports', 'Today’s Figures');
       await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
 
       await expect(page.getByText('₹99,99,999.99').first()).toBeVisible();

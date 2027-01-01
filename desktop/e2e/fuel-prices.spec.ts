@@ -1,9 +1,9 @@
-import { expect, signIn, test } from './fixtures';
+import { expect, signIn, test, openScreen } from './fixtures';
 
 test('a manager prices a fuel with a reason and sees it in the history', async ({ launched }) => {
   const { page } = launched;
   await signIn(page, 'manager1');
-  await page.getByRole('link', { name: 'Fuel Prices' }).click();
+  await openScreen(page, 'Masters', 'Fuel, Tanks & Nozzles', 'Fuel Prices');
   await expect(page.getByRole('heading', { level: 1, name: 'Fuel Prices' })).toBeVisible();
 
   await page.getByRole('button', { name: /Change price of Petrol/ }).click();

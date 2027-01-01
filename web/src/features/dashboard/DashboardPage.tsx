@@ -31,10 +31,6 @@ type S = components['schemas'];
 const ALERTS_SHOWN = 3;
 const ROSTER_SHOWN = 6;
 
-export function greetingFor(hour: number): string {
-  return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-}
-
 // ------------------------------------------------------------------ stat tiles
 function StatTile({ value, label, tone }: { value: string; label: string; tone?: 'warning' }) {
   return (
@@ -356,15 +352,12 @@ export function DashboardPage() {
     month: 'long',
     year: 'numeric',
   }).format(new Date());
-  const name = user?.first_name || user?.username;
   const plan = todayPlan(user?.role);
   const showDay = plan.overview;
   return (
     <div className="mx-auto flex max-w-7xl min-w-0 flex-col gap-8">
       <header>
-        <h1 className="text-3xl font-bold">
-          {greetingFor(new Date().getHours())}, {name}
-        </h1>
+        <h1 className="text-3xl font-bold">Today’s Figures</h1>
         <p className="text-sm text-muted">{today}</p>
       </header>
       <TodayFocus />

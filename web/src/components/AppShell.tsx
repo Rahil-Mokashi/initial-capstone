@@ -1,5 +1,6 @@
 import { ChecksUpdating } from '@/components/ChecksUpdating';
 import {
+  ChevronLeft,
   CircleDot,
   Fuel,
   LifeBuoy,
@@ -10,7 +11,7 @@ import {
   UserCircle2,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useConnection } from '@/api/connection';
 import { useGet } from '@/api/hooks';
 import { useLiveUpdates } from '@/api/live';
@@ -24,33 +25,20 @@ import { LockOverlay } from '@/features/auth/LockOverlay';
 import { cn } from '@/lib/cn';
 import { formatDateTime } from '@/lib/format';
 import { isDark, setTheme } from '@/lib/theme';
-import { visibleGroups } from './nav';
+import { cardPath, locate, visibleCards } from './nav';
 import { Button } from './ui/Button';
 
-function NavItemLink({ to, label }: { to: string; label: string }) {
-  const location = useLocation();
-  return (
-    <NavLink
-      to={to}
-      end={to === '/'}
-      className={({ isActive }) =>
-        cn(
-          'flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium',
-          // Two entries can open one screen on different tabs (?tab=...); then the tab decides.
-          (to.includes('?') ? to === location.pathname + location.search : isActive)
-            ? 'bg-primary text-primary-fg'
-            : 'text-ink-fg hover:bg-ink-2',
-        )
-      }
-    >
-      {label}
-    </NavLink>
+const sideLink = (active: boolean) =>
+  cn(
+    'flex min-h-[48px] items-center rounded-md px-3 font-medium',
+    active ? 'bg-primary text-primary-fg' : 'text-ink-fg hover:bg-ink-2',
   );
-}
 
 function Sidebar() {
   const { can, user } = useAuth();
-  const groups = visibleGroups(can, user?.role);
+  const { pathname } = useLocation();
+  const cards = visibleCards(can, user?.role);
+  const here = locate(cards, pathname)?.card.id;
   return (
     <aside className="flex w-[var(--sidebar-w)] shrink-0 flex-col bg-ink text-ink-fg">
       <div className="flex items-center gap-3 border-b border-ink-2 px-5 py-5">
@@ -62,42 +50,28 @@ function Sidebar() {
           <p className="text-xs text-ink-muted">Back office</p>
         </div>
       </div>
-      <nav
-        aria-label="Main"
-        className="flex-1 overflow-y-auto px-3 py-4 [scrollbar-color:var(--ink-muted)_transparent] [scrollbar-width:thin]"
-      >
-        <ul className="mb-5 flex flex-col gap-0.5">
+      <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-4">
+        <ul className="flex flex-col gap-1">
           <li>
-            <NavItemLink to="/" label="Today" />
+            <Link to="/" aria-current={pathname === '/' ? 'page' : undefined} className={sideLink(pathname === '/')}>
+              Home
+            </Link>
           </li>
+          {cards.map((card) => {
+            const open = pathname === cardPath(card.id);
+            return (
+              <li key={card.id}>
+                <Link
+                  to={cardPath(card.id)}
+                  aria-current={open ? 'page' : here === card.id ? 'true' : undefined}
+                  className={sideLink(open || here === card.id)}
+                >
+                  {card.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
-        {groups.map((group) => (
-          <div key={group.label} className="mb-5">
-            <p className="px-3 pb-1.5 text-xs font-bold tracking-widest text-ink-muted uppercase">
-              {group.label}
-            </p>
-            <ul className="flex flex-col gap-0.5">
-              {group.items.map((item) => (
-                <li key={item.label}>
-                  {item.to ? (
-                    <NavItemLink to={item.to} label={item.label} />
-                  ) : (
-                    <span
-                      aria-disabled="true"
-                      title="Not in the new app yet - open it in the classic app"
-                      className="flex min-h-[44px] items-center justify-between gap-2 rounded-md px-3 text-sm text-ink-muted"
-                    >
-                      {item.label}
-                      <span className="rounded bg-ink-2 px-1.5 py-0.5 text-[10px] font-bold tracking-wide uppercase">
-                        Soon
-                      </span>
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
       </nav>
       <div className="border-t border-ink-2 px-3 py-3">
         <NavLink
@@ -166,6 +140,7 @@ const MODE_WORDS: Record<string, string> = { single: 'Single PC', main: 'Main PC
 
 function AccountMenu({ onDialog }: { onDialog: (d: 'password' | 'pin') => void }) {
   const { user, logout, lock } = useAuth();
+  const navigate = useNavigate();
   const device = useGet<{ device: string; mode: string }>(['system', 'device'], '/system/device');
   const [dark, setDark] = useState(() => isDark());
   const name = user?.first_name || user?.username || '';
@@ -244,7 +219,11 @@ function AccountMenu({ onDialog }: { onDialog: (d: 'password' | 'pin') => void }
           >
             <Lock className="size-4" aria-hidden /> Lock
           </Button>
-          <Button variant="ghost" className="justify-start" onClick={() => void logout()}>
+          <Button variant="ghost" className="justify-start" onClick={() => {
+              navigate('/'); // whoever signs in next starts at the home cards, not on this person's last screen
+              void logout();
+            }}
+          >
             <LogOut className="size-4" aria-hidden /> Log out
           </Button>
         </div>
@@ -303,6 +282,42 @@ function TopBar() {
   );
 }
 
+/** Above every screen: the way back to its card, and the other screens of the same section as tabs. */
+function SectionBar() {
+  const { can, user } = useAuth();
+  const { pathname } = useLocation();
+  const at = locate(visibleCards(can, user?.role), pathname);
+  if (!at) return null;
+  return (
+    <nav aria-label="Section" className="mx-auto mb-5 flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 border-b border-line">
+      <Link
+        to={cardPath(at.card.id)}
+        className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-muted underline-offset-4 hover:underline"
+      >
+        <ChevronLeft className="size-4" aria-hidden /> Back to {at.card.label}
+      </Link>
+      {at.section.screens.length > 1 && (
+        <ul className="flex flex-wrap gap-1">
+          {at.section.screens.map((s) => (
+            <li key={s.to}>
+              <Link
+                to={s.to}
+                aria-current={s === at.screen ? 'page' : undefined}
+                className={cn(
+                  'inline-flex min-h-[44px] items-center border-b-2 px-3 font-semibold',
+                  s === at.screen ? 'border-primary text-primary' : 'border-transparent text-muted hover:text-fg',
+                )}
+              >
+                {s.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </nav>
+  );
+}
+
 export function AppShell() {
   const { locked } = useAuth();
   useLiveUpdates();
@@ -316,6 +331,7 @@ export function AppShell() {
           <OfflineStrip />
           <AlertStrip />
           <main id="main" className="flex-1 overflow-y-auto p-6">
+            <SectionBar />
             <Outlet />
           </main>
         </div>

@@ -1,4 +1,4 @@
-import { expect, setupPump, signIn, test } from './fixtures';
+import { expect, setupPump, signIn, test, openScreen } from './fixtures';
 
 test('declare a short cash drawer, approve it, book the shortage on an employee and take a repayment', async ({
   launched,
@@ -17,7 +17,7 @@ test('declare a short cash drawer, approve it, book the shortage on an employee 
     employee_id: pump.employeeId,
   });
 
-  await page.getByRole('link', { name: 'Reconciliation' }).click();
+  await openScreen(page, 'Operations', 'Close Shift', 'Cash & Deposits');
   await page.getByRole('button', { name: /Reconcile shift/ }).click();
   let dialog = page.getByRole('dialog');
   await dialog.getByLabel('Shift').selectOption({ index: 1 });

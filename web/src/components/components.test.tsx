@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/api/errors';
 import { DataTable } from './DataTable';
 import { ErrorBoundary } from './ErrorBoundary';
-import { visibleGroups } from './nav';
+import { locate, visibleCards } from './nav';
 import { Button } from './ui/Button';
 import { Dialog } from './ui/Dialog';
 import { SelectField, TextField } from './ui/Field';
@@ -210,19 +210,36 @@ describe('permission-aware navigation', () => {
     (p: string) =>
       granted.includes(p);
 
-  it('hides items the role cannot use and drops empty groups', () => {
-    const groups = visibleGroups(only('inventory.view'));
-    expect(groups.map((g) => g.label)).toEqual(['Masters', 'Reports']); // inventory.view also opens Reports
-    expect(groups[0]?.items.map((i) => i.label)).toEqual(['Tanks']);
+  it('hides what the role cannot use, drops empty cards, and names a one-screen section after that screen', () => {
+    const cards = visibleCards(only('inventory.view'));
+    expect(cards.map((c) => c.label)).toEqual(['Masters', 'Reports']); // inventory.view also opens Reports
+    expect(cards[0]?.hint).toBe('How much fuel is left'); // never promises staff or suppliers
+    expect(cards[0]?.sections.map((s) => [s.label, s.hint])).toEqual([['Tanks', 'How much fuel is left']]);
   });
 
   it('shows nothing for a role with no permissions', () => {
-    expect(visibleGroups(only())).toEqual([]);
+    expect(visibleCards(only())).toEqual([]);
   });
 
-  it('routable items have a path; the rest are marked as not migrated', () => {
-    const all = visibleGroups(() => true).flatMap((g) => g.items);
-    expect(all.filter((i) => i.to).every((i) => i.to?.startsWith('/'))).toBe(true);
-    expect(all.length).toBeGreaterThan(10);
+  it('an owner gets four cards and sixteen sections, and no screen is listed twice', () => {
+    const cards = visibleCards(() => true, 'OWNER');
+    expect(cards.map((c) => c.label)).toEqual(['Operations', 'Masters', 'Reports', 'Settings']);
+    const sections = cards.flatMap((c) => c.sections);
+    expect(sections).toHaveLength(16);
+    const to = sections.flatMap((s) => s.screens.map((x) => x.to));
+    expect(new Set(to).size).toBe(to.length);
+  });
+
+  it('finds the section an address belongs to, closest match first', () => {
+    const cards = visibleCards(() => true, 'OWNER');
+    const at = (path: string) => {
+      const found = locate(cards, path);
+      return found && [found.card.label, found.section.label, found.screen.label];
+    };
+    expect(at('/tanks/t1')).toEqual(['Masters', 'Fuel, Tanks & Nozzles', 'Tanks']);
+    expect(at('/credit/ageing')).toEqual(['Operations', 'Credit & Bank', 'Overdue Bills']);
+    expect(at('/credit/customers/c1')).toEqual(['Operations', 'Credit & Bank', 'Credit Customers']);
+    expect(at('/')).toBeNull();
+    expect(at('/support')).toBeNull();
   });
 });
