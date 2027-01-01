@@ -47,15 +47,13 @@ test.describe('checks', () => {
     await expect(page.getByRole('heading', { name: 'Tank T1' })).toBeVisible();
   });
 
-  test('the cashier lands on the shift entry list and has no Checks screen', async ({
+  test('the cashier sees only the day’s work, in order, and has no Checks screen', async ({
     launched,
   }) => {
     const { page } = launched;
     await signIn(page, 'dataentry1', undefined, { home: true });
-    await expect(page.getByRole('region', { name: /Shift entry/ })).toBeVisible();
-    const nav = page.getByRole('navigation', { name: 'Main' });
-    await expect(nav.getByRole('link', { name: 'Checks' })).toHaveCount(0);
-    await expect(nav.getByRole('link', { name: 'Employees' })).toHaveCount(0);
-    await expect(nav.getByRole('link', { name: 'Expenses' })).toBeVisible();
+    await page.getByRole('list', { name: 'Where to go' }).getByRole('link', { name: /^Operations/ }).click();
+    const sections = page.getByRole('list', { name: 'Operations sections' }).getByRole('link');
+    await expect(sections).toHaveText([/Bills/, /Expenses/, /Oil & Bowser Van/, /Close Shift/, /Credit Customers/]);
   });
 });

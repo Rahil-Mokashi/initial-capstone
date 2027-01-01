@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, setupPump, signIn, test } from './fixtures';
+import { expect, setupPump, signIn, test, openScreen } from './fixtures';
 
 test('credit account: sell on credit, pay part, read the statement, export PDF and Excel', async ({
   launched,
@@ -15,7 +15,7 @@ test('credit account: sell on credit, pay part, read the statement, export PDF a
     process.env.PPERP_E2E_SAVE_DIR = dir as string;
   }, saveDir);
 
-  await page.getByRole('link', { name: 'Credit', exact: true }).click();
+  await openScreen(page, 'Operations', 'Credit & Bank|Credit Customers');
   await page.getByRole('button', { name: /Open credit account/ }).click();
   let dialog = page.getByRole('dialog');
   await dialog.getByLabel('Customer').selectOption({ label: 'ACME Transport' });
@@ -25,7 +25,7 @@ test('credit account: sell on credit, pay part, read the statement, export PDF a
   await expect(page.getByRole('row', { name: /ACME Transport/ })).toContainText('₹5,000.00');
 
   // A credit sale through the Terminal, as an attendant would do it
-  await page.getByRole('link', { name: 'Terminal' }).click();
+  await openScreen(page, 'Operations', 'Bills', 'New Bill');
   await expect(page.getByRole('heading', { level: 1, name: 'Terminal' })).toBeVisible(); // wait for the route change: the Credit screen has buttons with 'Credit' in their names too
   await page.getByRole('button', { name: 'Credit', exact: true }).click();
   await page.getByLabel('Customer (required for credit)').selectOption({ label: 'ACME Transport' });
@@ -34,7 +34,7 @@ test('credit account: sell on credit, pay part, read the statement, export PDF a
   await page.getByLabel('Vehicle number').fill('MH12AB1234');
   await page.getByRole('button', { name: 'Complete sale' }).click();
   await expect(page.getByRole('heading', { name: 'Sale recorded' })).toBeVisible();
-  await page.getByRole('link', { name: 'Credit', exact: true }).click();
+  await openScreen(page, 'Operations', 'Credit & Bank|Credit Customers');
   await expect(page.getByRole('row', { name: /ACME Transport/ })).toContainText('₹1,500.00');
 
   await page.getByRole('radio', { name: 'Select ACME Transport' }).check();

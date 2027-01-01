@@ -54,7 +54,7 @@ export async function launchApp(
 
 /**
  * Signs in. By default the person was headed for Tanks (a deep link: sign-in returns you to where you were
- * going), which is where most specs start. Pass `home: true` to land on the Dashboard instead.
+ * going), which is where most specs start. Pass `home: true` to land on the home cards instead.
  */
 export async function signIn(
   page: Page,
@@ -66,6 +66,16 @@ export async function signIn(
   await page.getByLabel('Username').fill(username);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: /^Sign in/i }).click();
+}
+
+/** Goes to a screen the way a person does: a card, a section of it, then a tab. Write "A|B" when a role sees the section under either name. */
+export async function openScreen(page: Page, card: string, section: string, tab?: string): Promise<void> {
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: card, exact: true }).click();
+  await page
+    .getByRole('list', { name: `${card} sections` })
+    .getByRole('link', { name: new RegExp(`^(${section})`) })
+    .click();
+  if (tab) await page.getByRole('navigation', { name: 'Section' }).getByRole('link', { name: tab, exact: true }).click();
 }
 
 export const test = base.extend<{ launched: Launched }>({

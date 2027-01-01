@@ -1,4 +1,4 @@
-import { expect, setupPump, showTankNumbers, signIn, test } from './fixtures';
+import { expect, setupPump, showTankNumbers, signIn, test, openScreen } from './fixtures';
 
 test('a quick ₹1,000 credit sale to a new customer at a priced pump: exact preview, receipt card, stock falls', async ({
   launched,
@@ -8,7 +8,7 @@ test('a quick ₹1,000 credit sale to a new customer at a priced pump: exact pre
   await expect(page.getByRole('heading', { level: 1, name: /Tanks/ })).toBeVisible();
   await setupPump(page, '102.50');
 
-  await page.getByRole('link', { name: 'Terminal' }).click();
+  await openScreen(page, 'Operations', 'Bills', 'New Bill');
   await expect(page.getByRole('heading', { level: 1, name: 'Terminal' })).toBeVisible();
   // the office desk offers only the sales that are typed one by one
   await expect(page.getByRole('button', { name: 'Cash', exact: true })).toHaveCount(0);
@@ -31,7 +31,7 @@ test('a quick ₹1,000 credit sale to a new customer at a priced pump: exact pre
   await page.getByRole('button', { name: 'New sale' }).click();
   await expect(page.getByText(/Recent sales on this nozzle/)).toBeVisible();
 
-  await page.getByRole('link', { name: 'Tanks' }).click();
+  await openScreen(page, 'Masters', 'Fuel, Tanks & Nozzles', 'Tanks');
   await showTankNumbers(page);
   // 1000 / 102.50 = 9.7560975... litres issued, stored to a millilitre: 2500.500 - 9.756
   await expect(

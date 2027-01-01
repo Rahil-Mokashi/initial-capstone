@@ -1,4 +1,4 @@
-import { expect, signIn, test } from './fixtures';
+import { expect, signIn, test, openScreen } from './fixtures';
 
 test('open a shift, assign a nozzle, complete it with a meter reading, close and reopen the shift', async ({
   launched,
@@ -7,14 +7,14 @@ test('open a shift, assign a nozzle, complete it with a meter reading, close and
   await signIn(page, 'manager1');
 
   // Set-up a real pump would already have: a priced fuel and a nozzle.
-  await page.getByRole('link', { name: 'Fuel Prices' }).click();
+  await openScreen(page, 'Masters', 'Fuel, Tanks & Nozzles', 'Fuel Prices');
   await page.getByRole('button', { name: /Change price of Petrol/ }).click();
   await page.getByRole('dialog').getByLabel('New rate per litre').fill('');
   await page.getByRole('dialog').getByLabel('New rate per litre').pressSequentially('100');
   await page.getByRole('dialog').getByRole('button', { name: 'Save' }).click();
   await expect(page.getByRole('row', { name: /Petrol/ })).toContainText('₹100');
 
-  await page.getByRole('link', { name: 'Nozzles & Dispensers' }).click();
+  await openScreen(page, 'Masters', 'Fuel, Tanks & Nozzles', 'Nozzles & Dispensers');
   await page.getByRole('button', { name: /Add dispenser/ }).click();
   await page.getByRole('dialog').getByLabel('Code').fill('D1');
   await page.getByRole('dialog').getByRole('button', { name: 'Save' }).click();
@@ -29,7 +29,7 @@ test('open a shift, assign a nozzle, complete it with a meter reading, close and
   await expect(nozzle).toBeHidden();
 
   // The shift
-  await page.getByRole('link', { name: 'Shifts', exact: true }).click();
+  await openScreen(page, 'Operations', 'Close Shift', 'All Shifts');
   await page.getByRole('button', { name: /Open shift/ }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Open' }).click();
   await page.getByRole('link', { name: /Open Morning shift/ }).click();

@@ -1,7 +1,7 @@
 import { existsSync, mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expect, signIn, test } from './fixtures';
+import { expect, signIn, test, openScreen } from './fixtures';
 
 test('company profile, backups (make, check, copy off the drive) and the audit trail', async ({
   launched,
@@ -10,7 +10,7 @@ test('company profile, backups (make, check, copy off the drive) and the audit t
   await signIn(page, 'admin1');
 
   // Company profile
-  await page.getByRole('link', { name: 'Company Profile' }).click();
+  await openScreen(page, 'Settings', 'Pump Setup', 'Company Profile');
   await expect(page.getByText(/No business name is set/)).toBeVisible();
   await page.getByLabel(/Business name/).fill('Sai Fuels');
   await page.getByLabel(/GST number/).fill('bad');
@@ -23,7 +23,7 @@ test('company profile, backups (make, check, copy off the drive) and the audit t
   await expect(page.getByLabel(/GST number/)).toHaveValue('27AAPFU0939F1ZV');
 
   // Backups: make one, check integrity, copy it to a folder
-  await page.getByRole('link', { name: 'Backups' }).click();
+  await openScreen(page, 'Settings', 'Backup & Health', 'Backups');
   await expect(page.getByText(/No off-device backup has been made/)).toBeVisible();
   await page.getByRole('button', { name: 'Back Up Now' }).click();
   await expect(page.getByRole('cell', { name: /^petrol_pump_\d+_\d+_\d+_manual\.db$/ })).toBeVisible();
@@ -40,7 +40,7 @@ test('company profile, backups (make, check, copy off the drive) and the audit t
   expect(existsSync(usb)).toBe(true);
 
   // Audit log: the profile change and the backup are there; the trail verifies
-  await page.getByRole('link', { name: 'Audit Log' }).click();
+  await openScreen(page, 'Settings', 'Backup & Health', 'Audit Log');
   await expect(page.getByRole('cell', { name: 'settings_updated' }).first()).toBeVisible();
   await expect(page.getByRole('cell', { name: 'backup_created' }).first()).toBeVisible();
   await page.getByLabel('Event contains').fill('backup');

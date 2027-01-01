@@ -1164,3 +1164,11 @@ Status of every note, commit hashes, Owner Choices added (S-01, V-07, W-33, W-34
 - `tank_dip_chart_points` (versioned by voiding), `app/core/tank_geometry.py`, the tank picture `web/src/features/tanks/TankDrawing.tsx`.
 - Guides: `docs/guides/USER_GUIDE` and `NETWORK_SETUP_GUIDE` (`.md` and `.docx`, built by `scripts/build_guides.py`; pictures by `SCREENSHOTS=1 npx playwright test e2e/screenshots-guides.spec.ts`).
 - Fixed on the way: a Decimal times float crash that silently stopped every check on a day with a reconciliation.
+
+## Four-card home (2027-01-01, branch `feature/simple-home`, user-requested, first trial)
+The pump owners asked for cards after sign-in, related screens combined, and the order of the daily work. UI only: no service, API, permission or database change.
+- `web/src/components/nav.ts`: cards, sections, screens (`visibleCards`, `locate`). `web/src/features/home/HomePage.tsx`: the home cards (`/`) and a card's section list (`/menu/:card`). `AppShell.tsx`: a short sidebar and the "Section" bar (back link plus tabs).
+- The old Today page moved to `/today` (Reports, Today's Figures). Every other address is unchanged, so links and alerts still work.
+- Signing out returns the next person to the home cards. The cashier's numbered list on the old Today page is no longer linked; Operations replaces it.
+- Assumption to confirm with the owners: Expenses and Oil come before Close Shift, because the tally counts expenses (default V-01 had them after).
+- Not done yet: screen titles and wording inside the screens, and the pictures and menu steps in `docs/guides/`. The Qt app is unchanged.

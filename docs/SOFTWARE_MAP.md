@@ -2,7 +2,13 @@
 
 Written for: the pump owners and whoever maintains the software. One page, no jargon where it can be avoided.
 
-## 1. The three kinds of screens
+## 1. How the menu is arranged
+
+After signing in, everyone sees up to four cards: **Operations**, **Masters**, **Reports** and **Settings**. A card opens a short list of sections; Operations is numbered in the order of the day (Attendance, Bills, Expenses, Oil & Bowser Van, Close Shift, Check & Approve, Credit & Bank). Screens that belong together are tabs inside one section. People only see what their role allows. The whole arrangement is one list in `web/src/components/nav.ts`.
+
+Some menu names are plainer than the screen's own title: New Bill = Terminal, All Bills = Sales, Cash & Deposits = Shift Reconciliation, Approve = Review, Day Summary = Daily digest, Overdue Bills = Credit Ageing, Today's Figures = the earlier Today page.
+
+## 1a. The three kinds of screens
 
 Almost everything the software does falls into one of three rhythms. If a screen is not on this list it is a setting you rarely open.
 

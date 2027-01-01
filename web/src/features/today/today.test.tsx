@@ -11,14 +11,14 @@ afterEach(() => {
   delete window.pperp;
 });
 
-const greeting = /Good (morning|afternoon|evening)/;
+const figures = 'Today’s Figures';
 
 describe('Today, by role', () => {
   it('puts what needs the owner first, and the rest one tap away under More', async () => {
     await openAs(
       ['check.view', 'shift.view', 'credit.view'],
-      '/',
-      greeting,
+      '/today',
+      figures,
       {
         'GET /api/checks': () =>
           json(200, {
@@ -97,8 +97,8 @@ describe('Today, by role', () => {
   it('shows the cashier only the shift entry list, in order, in the staff words', async () => {
     await openAs(
       ['shift.manage', 'sale.manage', 'expense.manage', 'reconciliation.manage'],
-      '/',
-      greeting,
+      '/today',
+      figures,
       {},
       { role: 'DATA_ENTRY' },
     );
@@ -135,17 +135,21 @@ describe('Today, by role', () => {
         'expense.view',
         'reconciliation.view',
       ],
-      '/',
-      greeting,
+      '/menu/operations',
+      'Operations',
       {},
       { role: 'DATA_ENTRY' },
     );
-    const nav = await screen.findByRole('navigation', { name: 'Main' });
-    expect(nav).toHaveTextContent('Shifts');
-    expect(nav).toHaveTextContent('Expenses');
-    expect(nav).not.toHaveTextContent('Employees');
-    expect(nav).not.toHaveTextContent('Fuel Prices');
-    expect(nav).not.toHaveTextContent('Soon');
-    expect(screen.getByRole('link', { name: 'Today' })).toBeInTheDocument();
+    const list = within(await screen.findByRole('list', { name: 'Operations sections' }));
+    expect(list.getAllByRole('link').map((l) => l.querySelector('.text-lg')?.textContent)).toEqual([
+      'Bills',
+      'Expenses',
+      'Close Shift',
+      'Credit Customers',
+    ]);
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    expect(nav).not.toHaveTextContent('Masters');
+    expect(nav).not.toHaveTextContent('Settings');
+    expect(within(nav).getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
 });

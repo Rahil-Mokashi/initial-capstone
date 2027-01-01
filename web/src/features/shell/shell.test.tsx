@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { session } from '@/api/session';
-import { greetingFor } from '@/features/dashboard/DashboardPage';
+import { greetingFor } from '@/features/home/HomePage';
 import { openAs } from '@/test/harness';
 import { apiError, json } from '@/test/mockApi';
 
@@ -56,6 +56,32 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
+describe('home', () => {
+  it('opens on the cards, then a card lists its sections, and a section shows its screens as tabs', async () => {
+    await openAs(ALL, '/', /Good (morning|afternoon|evening), Mona/, { 'GET /api/tanks': () => json(200, [tank()]) });
+    const cards = within(screen.getByRole('list', { name: 'Where to go' }));
+    expect(cards.getAllByRole('link').map((l) => l.querySelector('.text-xl')?.textContent)).toEqual([
+      'Operations',
+      'Masters',
+      'Reports',
+      'Settings',
+    ]);
+    await userEvent.click(cards.getByRole('link', { name: /^Masters/ }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Masters' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('link', { name: /^Fuel, Tanks & Nozzles|^Tanks/ }));
+    const section = await screen.findByRole('navigation', { name: 'Section' });
+    expect(within(section).getByRole('link', { name: 'Tanks' })).toHaveAttribute('aria-current', 'page');
+    expect(within(section).getByRole('link', { name: 'Nozzles & Dispensers' })).toBeInTheDocument();
+    await userEvent.click(within(section).getByRole('link', { name: 'Back to Masters' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Masters' })).toBeInTheDocument();
+  });
+
+  it('a card this role has nothing in cannot be opened by its address', async () => {
+    await openAs(['sale.manage'], '/menu/settings', /Good (morning|afternoon|evening), Mona/);
+    expect(screen.queryByRole('link', { name: /Settings/ })).toBeNull();
+  });
+});
+
 describe('dashboard', () => {
   it('greets by the time of day', () => {
     expect(greetingFor(8)).toBe('Good morning');
@@ -64,7 +90,7 @@ describe('dashboard', () => {
   });
 
   it('shows only the tiles the role may see, and warns when tanks run low', async () => {
-    await openAs(ALL, '/', /Good (morning|afternoon|evening), Mona/, {
+    await openAs(ALL, '/today', 'Today’s Figures', {
       'GET /api/dashboard/summary': () =>
         json(200, {
           sales_today_count: 12,
@@ -95,7 +121,7 @@ describe('dashboard', () => {
   });
 
   it('a role with no sales or shift rights sees none of those sections', async () => {
-    await openAs(['inventory.view'], '/', /Good (morning|afternoon|evening), Mona/, {
+    await openAs(['inventory.view'], '/today', 'Today’s Figures', {
       'GET /api/dashboard/summary': () => json(200, { low_stock_tanks_count: 0 }),
       'GET /api/tanks': () => json(200, [tank()]),
     });
@@ -111,7 +137,7 @@ describe('dashboard', () => {
       alert({ title: 'C' }),
       alert({ title: 'D' }),
     ];
-    await openAs(['inventory.view'], '/', /Good/, {
+    await openAs(['inventory.view'], '/today', 'Today’s Figures', {
       'GET /api/alerts': () => json(200, alerts(many)),
     });
     const section = (await screen.findByRole('heading', { name: 'Needs action' })).closest(
@@ -155,7 +181,7 @@ describe('dashboard', () => {
       name: `Person ${i}`,
       detail: 'N1 · Petrol · Morning · since 08:00',
     }));
-    await openAs(ALL, '/', /Good/, {
+    await openAs(ALL, '/today', 'Today’s Figures', {
       'GET /api/dashboard/summary': () => json(200, {}),
       'GET /api/dashboard/sales-trend': () => json(200, []),
       'GET /api/dashboard/roster': () => json(200, rows),
@@ -166,7 +192,7 @@ describe('dashboard', () => {
   });
 
   it('the figures failing to load never blocks the rest, and says so', async () => {
-    await openAs(['inventory.view'], '/', /Good/, {
+    await openAs(['inventory.view'], '/today', 'Today’s Figures', {
       'GET /api/dashboard/summary': () => apiError(500, 'internal_error', 'boom'),
       'GET /api/tanks': () => json(200, [tank()]),
     });

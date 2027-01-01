@@ -149,12 +149,15 @@ describe('login and the tank list', () => {
 });
 
 describe('opening the module repeatedly never duplicates it', () => {
-  it('clicking Tanks in the sidebar many times leaves exactly one Tanks screen', async () => {
+  it('opening Tanks from the menu many times leaves exactly one Tanks screen', async () => {
     setup(MANAGE);
     await signIn();
     const nav = screen.getByRole('navigation', { name: 'Main' });
-    for (let i = 0; i < 5; i++)
-      await userEvent.click(within(nav).getByRole('link', { name: 'Tanks' }));
+    for (let i = 0; i < 3; i++) {
+      await userEvent.click(within(nav).getByRole('link', { name: 'Masters' }));
+      await userEvent.click(await screen.findByRole('link', { name: /^Tanks/ }));
+      await screen.findByRole('heading', { name: 'T1' });
+    }
     expect(screen.getAllByRole('heading', { level: 1, name: /Tanks & Inventory/ })).toHaveLength(1);
     expect(screen.getAllByRole('main')).toHaveLength(1);
     expect(screen.getAllByRole('heading', { name: 'T1' })).toHaveLength(1);
@@ -190,9 +193,11 @@ describe('permissions', () => {
     setup(VIEW_ONLY);
     await signIn();
     const nav = screen.getByRole('navigation', { name: 'Main' });
-    expect(within(nav).getByRole('link', { name: 'Tanks' })).toBeInTheDocument();
-    expect(within(nav).queryByText('Employees')).toBeNull();
-    expect(within(nav).queryByText('Audit Log')).toBeNull();
+    expect(within(nav).getByRole('link', { name: 'Masters' })).toBeInTheDocument();
+    expect(within(nav).queryByText('Settings')).toBeNull();
+    await userEvent.click(within(nav).getByRole('link', { name: 'Masters' }));
+    const list = within(await screen.findByRole('list', { name: 'Masters sections' }));
+    expect(list.getAllByRole('link')).toHaveLength(1);
   });
 
   it('a server 403 is explained in plain words and the dialog stays open', async () => {

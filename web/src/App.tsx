@@ -50,6 +50,7 @@ import { ReportPage, ReportsHubPage } from '@/features/reports/ReportsPages';
 import { AnalyticsPage } from '@/features/analytics/AnalyticsPage';
 import { AlertsPage } from '@/features/alerts/alerts';
 import { DashboardPage, MorePage } from '@/features/dashboard/DashboardPage';
+import { HomePage, MenuPage } from '@/features/home/HomePage';
 import { SupportPage } from '@/features/support/SupportPage';
 import { TankDetailPage } from '@/features/tanks/TankDetailPage';
 import { TanksPage } from '@/features/tanks/TanksPage';
@@ -103,7 +104,9 @@ export function App() {
             <Route path="/reports" element={<ReportsHubPage />} />
             <Route path="/reports/:key" element={<ReportPage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
-            <Route path="/" element={<DashboardPage />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/menu/:card" element={<MenuPage />} />
+            <Route path="/today" element={<DashboardPage />} />
             <Route path="/more" element={<MorePage />} />
             <Route path="/alerts" element={<AlertsPage />} />
             <Route path="/support" element={<SupportPage />} />
