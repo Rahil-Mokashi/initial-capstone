@@ -1172,3 +1172,5 @@ The pump owners asked for cards after sign-in, related screens combined, and the
 - Signing out returns the next person to the home cards. The cashier's numbered list on the old Today page is no longer linked; Operations replaces it.
 - Assumption to confirm with the owners: Expenses and Oil come before Close Shift, because the tally counts expenses (default V-01 had them after).
 - Not done yet: screen titles and wording inside the screens, and the pictures and menu steps in `docs/guides/`. The Qt app is unchanged.
+
+Released as version 2.1.0 (2027-01-01). The GitHub release carries only the Electron installer; the release workflow refuses a tag that does not match `desktop/package.json`.

@@ -17,13 +17,7 @@ The project is in the middle of a planned move from a **PySide6 (Qt) desktop app
 
 ## Download
 
-Windows installers are on the **[Releases page](https://github.com/Rahil-Mokashi/initial-capstone/releases/latest)** (no Python or Node needed, fully offline):
-
-| File | What it is |
-|---|---|
-| `Petrol.Pump.ERP.Setup.<version>.exe` | **Version 2: the Electron app** (recommended) |
-| `PetrolPumpERP-Setup-<version>.exe` | The original Qt app, installer |
-| `PetrolPumpERP.exe` | The original Qt app, single portable file |
+The Windows installer is on the **[Releases page](https://github.com/Rahil-Mokashi/initial-capstone/releases/latest)** (no Python or Node needed, fully offline): `Petrol.Pump.ERP.Setup.<version>.exe`, the Electron app.
 
 Sign in with the default `admin` account (its first-run password is in the [administrator guide](docs/administrator-guide.md)) and choose a new password when asked. Your data lives in `%LOCALAPPDATA%\PetrolPumpERP\` and uninstalling never deletes it.
 

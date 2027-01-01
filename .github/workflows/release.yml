@@ -1,8 +1,8 @@
 name: Release
 
 # Triggered by pushing a version tag (e.g. `git tag v1.0.0 && git push origin v1.0.0`).
-# Builds the standalone exe and the Inno Setup installer, then attaches both
-# to a GitHub Release for that tag - the release process the packaging
+# Builds everything (the Qt builds too, so they keep working) but attaches only
+# the Electron installer to a GitHub Release for that tag - the release process the packaging
 # effort (Phase 20) was still missing: a build produced by hand on one
 # machine isn't a repeatable release.
 on:
@@ -18,6 +18,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check the tag matches the app version
+        run: |
+          $v = (Get-Content desktop/package.json | ConvertFrom-Json).version
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME but desktop/package.json is $v" }
 
       - uses: actions/setup-python@v5
         with:
@@ -55,8 +60,5 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            dist/PetrolPumpERP.exe
-            installer/output/PetrolPumpERP-Setup-*.exe
-            desktop/release/*Setup*.exe
+          files: desktop/release/*Setup*.exe
           generate_release_notes: true

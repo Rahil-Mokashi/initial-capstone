@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { execSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { showTankNumbers } from './fixtures';
 import { desktopDir } from './global-setup';
 import {
   attach,
@@ -41,13 +42,14 @@ test('the installed app starts, shows login, and the Tanks screen works end to e
     });
     expect(procs.toLowerCase()).toContain('resources\\api\\pperp-api.exe');
 
-    await page.evaluate(() => (location.hash = '#/tanks')); // the home screen is Today; go to Tanks after sign-in
+    await page.evaluate(() => (location.hash = '#/tanks')); // sign-in opens the home cards; go to Tanks after sign-in
     await page.getByLabel('Username').fill('manager1');
     await page.getByLabel('Password').fill('Passw0rd!x');
     await page.getByRole('button', { name: 'Sign in' }).click();
     const t1 = page
       .getByRole('listitem')
       .filter({ has: page.getByRole('heading', { name: 'T1' }) });
+    await showTankNumbers(page); // the cards show a picture until the numbers are switched on
     await expect(t1.getByText('2,500.500')).toBeVisible();
     await t1.getByRole('button', { name: 'Receipt' }).click();
     await page.getByLabel('Quantity (L)').fill('100');
